@@ -1,0 +1,284 @@
+/* ============================================
+   MASTER STYLESHEET - NUSANTARA GAS ENERGY
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500;600&display=swap');
+
+/* ---------- RESET & VARIABLES ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-text-primary: #0A1C2F;
+  --color-text-secondary: #2C3E50;
+  --color-text-tertiary: #5D6F83;
+  --color-background-primary: #FFFFFF;
+  --color-background-secondary: #F8FAFE;
+  --color-background-tertiary: #F1F4F9;
+  --color-border-tertiary: #E2E8F0;
+  --color-border-secondary: #CBD5E1;
+  --brand-navy: #042C53;
+  --brand-blue: #185FA5;
+  --brand-gold: #EF9F27;
+  --brand-green: #3B6D11;
+  --border-radius-lg: 12px;
+  --shadow-sm: 0 2px 6px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
+}
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--color-background-tertiary);
+  color: var(--color-text-primary);
+  line-height: 1.4;
+}
+
+/* ---------- UTILITY ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- TYPOGRAPHY ---------- */
+h1, h2, h3, .heading-font {
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn-primary {
+  background: var(--brand-gold);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #2C1A04;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+  font-family: 'Barlow', sans-serif;
+}
+
+.btn-primary:hover {
+  background: #e08e1a;
+  transform: translateY(-1px);
+}
+
+.btn-outline-light {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 9px 18px;
+  border-radius: 40px;
+  color: white;
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Barlow', sans-serif;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* ---------- NAVBAR (MOBILE FIRST) ---------- */
+.site-header {
+  background: var(--brand-navy);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-box {
+  width: 34px;
+  height: 34px;
+  background: var(--brand-gold);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: #fff;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+}
+
+.logo-sub {
+  font-size: 9px;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--brand-gold);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: block;
+  }
+  
+  .nav-links {
+    position: fixed;
+    top: 70px;
+    left: -100%;
+    width: 70%;
+    height: calc(100vh - 70px);
+    background: #042C53;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 24px;
+    gap: 20px;
+    transition: left 0.25s ease;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.2);
+    z-index: 99;
+  }
+  
+  .nav-links.open {
+    left: 0;
+  }
+  
+  .nav-links a {
+    font-size: 16px;
+    width: 100%;
+    padding: 6px 0;
+  }
+}
+
+/* ---------- HERO SECTION ---------- */
+.hero-strip {
+  background: linear-gradient(135deg, #0C447C 0%, #042C53 100%);
+  padding: 28px 24px;
+  border-bottom: 3px solid var(--brand-gold);
+}
+
+.breadcrumb {
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.page-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  color: #fff;
+  line-height: 1.1;
+}
+
+/* ---------- FOOTER ---------- */
+.site-footer {
+  background: #031E3A;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+}
+
+.footer-badges {
+  display: flex;
+  gap: 10px;
+}
+
+.badge-pill {
+  background: rgba(239,159,39,0.12);
+  color: #EF9F27;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* ---------- CARDS & GRIDS ---------- */
+.card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- RESPONSIVE UTILITIES ---------- */
+@media (max-width: 640px) {
+  .page-title {
+    font-size: 28px;
+  }
+  
+  .container {
+    padding: 0 16px;
+  }
+}

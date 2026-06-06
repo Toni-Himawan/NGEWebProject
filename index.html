@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nusantara Gas Energy — Solusi Gas Bumi Terpadu</title>
+  <meta name="description" content="PT Nusantara Gas Energy — spesialis pipeline gas bumi dan CNG bersertifikat BPH MIGAS, pengalaman 15+ tahun, 200+ proyek di seluruh Indonesia.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================
+   RESET & CSS VARS
+   ============================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy:       #042C53;
+  --navy-mid:   #0C447C;
+  --blue:       #185FA5;
+  --blue-light: #378ADD;
+  --amber:      #EF9F27;
+  --amber-dark: #BA7517;
+  --green:      #3B6D11;
+  --green-bg:   #EAF3DE;
+  --text-main:  #1A2B3C;
+  --text-sub:   #4A5E72;
+  --text-muted: #8A9BAC;
+  --bg:         #F2F5F8;
+  --surface:    #ffffff;
+  --border:     rgba(0,0,0,0.09);
+  --radius:     10px;
+  --shadow:     0 1px 4px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--bg);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* ============================
+   NAVBAR (shared)
+   ============================ */
+.navbar {
+  background: var(--navy);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.logo-icon {
+  width: 34px; height: 34px;
+  background: var(--amber);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  line-height: 1.1;
+}
+.logo-sub {
+  font-size: 9px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: block;
+  font-weight: 400;
+}
+.nav-links { display: flex; gap: 4px; align-items: center; }
+.nav-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.18s;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: 'Barlow', sans-serif;
+  letter-spacing: 0.2px;
+}
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+.nav-links a.active { color: var(--amber); }
+.nav-cta {
+  background: var(--amber) !important;
+  color: var(--navy) !important;
+  font-weight: 600 !important;
+  margin-left: 8px;
+}
+.nav-cta:hover { background: #f5aa3a !important; }
+
+/* ============================
+   PAGE ROUTER
+   ============================ */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ============================
+   SHARED HERO STRIP
+   ============================ */
+.hero-strip {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, var(--blue) 100%);
+  padding: 28px 32px 22px;
+  border-bottom: 3px solid var(--amber);
+  position: relative;
+  overflow: hidden;
+}
+.hero-strip::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px),
+    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px);
+  pointer-events: none;
+}
+.breadcrumb {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  position: relative;
+}
+.breadcrumb span { color: rgba(255,255,255,0.8); }
+.page-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  color: #fff;
+  letter-spacing: -0.3px;
+  line-height: 1;
+  position: relative;
+}
+.page-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  margin-top: 6px;
+  font-weight: 300;
+  line-height: 1.55;
+  max-width: 440px;
+  position: relative;
+}
+.hero-flex {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.stat-row { display: flex; }
+.stat-box {
+  padding: 12px 20px;
+  background: rgba(255,255,255,0.07);
+  border-left: 0.5px solid rgba(255,255,255,0.12);
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--amber);
+  display: block;
+}
+.stat-lbl {
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ============================
+   SHARED BUTTONS
+   ============================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 7px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all 0.18s;
+  letter-spacing: 0.2px;
+}
+.btn-primary { background: var(--amber); color: var(--navy); font-weight: 600; }
+.btn-primary:hover { background: #f5aa3a; }
+.btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+.btn-outline:hover { background: rgba(255,255,255,0.1); }
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-blue:hover { background: #1a6dba; }
+.btn-wa { background: var(--green-bg); color: #27500A; border: 0.5px solid #97C459; }
+.btn-wa:hover { background: #d8edca; }
+
+/* ============================
+   SHARED CTA BAR
+   ============================ */
+.cta-bar {
+  background: var(--navy);
+  padding: 22px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.cta-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+.cta-sub { font-size: 12.5px; color: rgba(255,255,255,0.55); margin-top: 3px; font-weight: 300; }
+.cta-btns { display: flex; gap: 10px; flex-shrink: 0; }
+
+/* ============================
+   SHARED FOOTER
+   ============================ */
+.footer-bar {
+  background: #031E3A;
+  padding: 12px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-text { font-size: 11px; color: rgba(255,255,255,0.35); }
+.cert-pills { display: flex; gap: 7px; }
+.cpill {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  background: rgba(239,159,39,0.12);
+  color: var(--amber);
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 0.5px solid rgba(239,159,39,0.25);
+}
+
+/* ============================
+   BADGES
+   ============================ */
+.badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.badge-blue  { background: #E6F1FB; color: #0C447C; }
+.badge-amber { background: #FAEEDA; color: #633806; }
+.badge-green { background: #EAF3DE; color: #27500A; }
+.badge-teal  { background: #E1F5EE; color: #085041; }
+.badge-purple{ background: #EEEDFE; color: #3E3794; }
+
+/* ==================================================================
+   PAGE 1 — BERANDA (Landing Page)
+   ================================================================== */
+.lp-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, var(--blue) 100%);
+  padding: 0;
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+.lp-hero-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.025) 40px, rgba(255,255,255,0.025) 41px),
+    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.025) 40px, rgba(255,255,255,0.025) 41px);
+  pointer-events: none;
+}
+.lp-hero-body {
+  padding: 44px 32px 52px;
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: 32px;
+}
+.lp-hero-left { flex: 1; }
+.hero-badge {
+  display: inline-block;
+  background: rgba(239,159,39,0.18);
+  color: var(--amber);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(239,159,39,0.35);
+  margin-bottom: 16px;
+}
+.lp-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 52px;
+  color: #fff;
+  line-height: 1.03;
+  margin-bottom: 14px;
+  letter-spacing: -0.5px;
+}
+.lp-title span { color: var(--amber); }
+.lp-desc {
+  font-size: 15px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.65;
+  max-width: 420px;
+  margin-bottom: 26px;
+  font-weight: 300;
+}
+.lp-btns { display: flex; gap: 12px; }
+.lp-hero-right {
+  display: flex; flex-direction: column; gap: 10px;
+  min-width: 175px;
+}
+.stat-pill {
+  background: rgba(255,255,255,0.08);
+  border: 0.5px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 12px 16px;
+  text-align: center;
+}
+.sp-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--amber);
+  display: block;
+}
+.sp-lbl { font-size: 11px; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 1px; }
+
+.ticker {
+  background: var(--navy-mid);
+  border-top: 2px solid var(--amber);
+  padding: 10px 32px;
+  display: flex;
+  gap: 28px;
+  overflow: hidden;
+  position: relative; z-index: 2;
+}
+.ticker-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  white-space: nowrap;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+.ticker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+
+/* Services grid */
+.section-hd { padding: 36px 32px 20px; background: var(--surface); }
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 5px;
+}
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.2px;
+}
+.services-section { padding: 0 32px 32px; background: var(--surface); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.svc-mini {
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  border-top: 3px solid transparent;
+  cursor: pointer;
+  transition: border-top-color 0.2s, transform 0.18s;
+}
+.svc-mini:hover { border-top-color: var(--amber); transform: translateY(-2px); }
+.svc-mini-icon {
+  width: 40px; height: 40px;
+  background: #E6F1FB;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 12px;
+  color: var(--blue);
+  font-size: 20px;
+}
+.svc-mini-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+.svc-mini-desc { font-size: 12.5px; color: var(--text-sub); line-height: 1.6; }
+
+/* Featured projects on landing */
+.proj-section { padding: 32px; background: var(--bg); }
+.proj-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 20px; }
+.proj-mini {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  cursor: pointer;
+  transition: box-shadow 0.18s;
+}
+.proj-mini:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+.proj-bar { width: 5px; flex-shrink: 0; background: var(--blue); }
+.proj-bar.cng { background: var(--amber); }
+.proj-body { padding: 14px 16px; }
+.proj-tag { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
+.proj-tag.cng { color: var(--amber-dark); }
+.proj-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 15px; color: var(--text-main); margin-bottom: 4px; }
+.proj-info { font-size: 12px; color: var(--text-muted); }
+
+/* ==================================================================
+   PAGE 2 — LAYANAN
+   ================================================================== */
+.filter-bar {
+  background: var(--surface);
+  padding: 0 32px;
+  border-bottom: 0.5px solid var(--border);
+  display: flex; gap: 0;
+}
+.ftab {
+  padding: 13px 18px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-sub);
+  border: none; background: transparent;
+  cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  font-family: 'Barlow', sans-serif;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.ftab.on { color: var(--blue); border-bottom-color: var(--blue); }
+
+.svc-content-area {
+  padding: 24px 32px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 220px;
+  gap: 20px;
+}
+.service-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.sc-head {
+  padding: 18px 20px 14px;
+  border-bottom: 0.5px solid var(--border);
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.sc-icon { width: 44px; height: 44px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.sc-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 20px;
+  color: var(--text-main); letter-spacing: 0.1px; line-height: 1.1;
+}
+.sc-tagline { font-size: 12px; color: var(--text-sub); margin-top: 3px; font-weight: 300; }
+.sc-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.sc-body {
+  padding: 16px 20px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.sc-desc { font-size: 13px; color: var(--text-sub); line-height: 1.7; grid-column: 1/-1; }
+.sc-sect-title { font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+.sc-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.sc-list li { font-size: 13px; color: var(--text-sub); display: flex; align-items: flex-start; gap: 8px; line-height: 1.45; }
+.sc-list li i { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.sc-foot {
+  padding: 12px 20px;
+  background: var(--bg);
+  border-top: 0.5px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.sc-note { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 5px; }
+
+/* Sidebar */
+.sidebar { display: flex; flex-direction: column; gap: 14px; }
+.side-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.side-title { font-size: 13px; font-weight: 500; color: var(--text-main); margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
+.side-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 0.5px solid var(--border); }
+.side-item:last-child { border-bottom: none; padding-bottom: 0; }
+.side-dot { width: 30px; height: 30px; border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; }
+.side-label { font-size: 12.5px; font-weight: 500; color: var(--text-main); margin-bottom: 2px; }
+.side-desc { font-size: 11.5px; color: var(--text-sub); line-height: 1.5; }
+.cert-grid-side { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.cert-pill-side {
+  background: var(--bg); border: 0.5px solid var(--border);
+  border-radius: 6px; padding: 8px 10px; text-align: center;
+}
+.cert-pill-name { font-size: 11.5px; font-weight: 600; color: var(--text-main); }
+.cert-pill-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+/* ==================================================================
+   PAGE 3 — PORTOFOLIO
+   ================================================================== */
+.toolbar {
+  background: var(--surface);
+  padding: 12px 32px;
+  border-bottom: 0.5px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+}
+.filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.ftag {
+  padding: 5px 13px; border-radius: 20px;
+  border: 0.5px solid var(--border);
+  background: transparent;
+  font-size: 12px; font-weight: 500;
+  cursor: pointer; color: var(--text-sub);
+  font-family: 'Barlow', sans-serif;
+  transition: all 0.15s;
+}
+.ftag.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.sort-row { display: flex; align-items: center; gap: 8px; }
+.sort-label { font-size: 12px; color: var(--text-muted); }
+.sort-sel {
+  font-family: 'Barlow', sans-serif; font-size: 12.5px;
+  padding: 5px 10px; border-radius: 6px;
+  border: 0.5px solid var(--border);
+  background: var(--bg); color: var(--text-main);
+}
+
+.card-grid {
+  padding: 20px 32px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 14px;
+}
+.pcard {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.18s;
+  box-shadow: var(--shadow);
+}
+.pcard:hover { border-color: var(--blue-light); box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+.pcard-img {
+  height: 100px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.pcard-cat-badge {
+  position: absolute; top: 10px; left: 10px;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 4px;
+}
+.pcard-year {
+  position: absolute; top: 10px; right: 10px;
+  font-size: 10px; font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  background: rgba(0,0,0,0.3);
+  padding: 3px 8px; border-radius: 4px;
+}
+.pcard-body { padding: 13px 16px; }
+.pcard-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 15.5px;
+  color: var(--text-main); line-height: 1.2; margin-bottom: 5px;
+}
+.pcard-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.pmeta { display: flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--text-sub); }
+.pcard-specs { display: flex; gap: 5px; flex-wrap: wrap; }
+.spec-pill {
+  font-size: 10.5px; font-weight: 500;
+  padding: 3px 9px; border-radius: 4px;
+  background: var(--bg); color: var(--text-sub);
+  border: 0.5px solid var(--border);
+}
+.pcard-foot {
+  padding: 9px 16px;
+  border-top: 0.5px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.status-pill { font-size: 10.5px; font-weight: 600; padding: 3px 10px; border-radius: 4px; letter-spacing: 0.5px; }
+.status-done { background: #EAF3DE; color: #27500A; }
+.status-ongoing { background: #FAEEDA; color: #633806; }
+.pcard-client { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+
+/* Detail overlay */
+.detail-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(4,44,83,0.88);
+  z-index: 200;
+  padding: 24px;
+  overflow-y: auto;
+}
+.detail-overlay.open { display: flex; align-items: center; justify-content: center; }
+.detail-box {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 0.5px solid var(--border);
+  overflow: hidden;
+  max-width: 600px; width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.detail-head {
+  padding: 20px;
+  background: var(--navy);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+.detail-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 22px; color: #fff; line-height: 1.15;
+}
+.detail-sub { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+.close-btn {
+  background: rgba(255,255,255,0.12); border: none; color: #fff;
+  font-size: 18px; width: 30px; height: 30px; border-radius: 6px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.detail-body { padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.det-sect { margin-bottom: 4px; }
+.det-label { font-size: 10.5px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 7px; }
+.det-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.det-list li { font-size: 12.5px; color: var(--text-sub); display: flex; align-items: flex-start; gap: 7px; line-height: 1.4; }
+.det-stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; grid-column: 1/-1; }
+.det-stat { background: var(--bg); border-radius: 6px; padding: 10px; text-align: center; }
+.det-stat-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; color: var(--text-main); }
+.det-stat-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 2px; }
+.det-foot { padding: 14px 20px; border-top: 0.5px solid var(--border); display: flex; gap: 10px; align-items: center; justify-content: flex-end; }
+
+/* ==================================================================
+   PAGE 4 — TENTANG
+   ============================ */
+.tab-nav-about {
+  background: var(--surface);
+  border-bottom: 0.5px solid var(--border);
+  padding: 0 32px;
+  display: flex; gap: 0;
+}
+.tnav {
+  padding: 13px 18px;
+  font-size: 12.5px; font-weight: 500;
+  color: var(--text-sub);
+  border: none; background: transparent; cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  font-family: 'Barlow', sans-serif; white-space: nowrap;
+  transition: all 0.15s;
+}
+.tnav.on { color: var(--blue); border-bottom-color: var(--blue); }
+
+.about-section { display: none; padding: 24px 32px; }
+.about-section.on { display: block; }
+
+.profil-grid { display: grid; grid-template-columns: minmax(0,1fr) 260px; gap: 20px; }
+.prose-card {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+}
+.prose-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+.prose-title {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 22px; color: var(--text-main); margin-bottom: 12px;
+}
+.prose-body { font-size: 13px; color: var(--text-sub); line-height: 1.75; }
+.prose-body p { margin-bottom: 10px; }
+.prose-body p:last-child { margin-bottom: 0; }
+.mv-stack { display: flex; flex-direction: column; gap: 12px; }
+.mv-card {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+}
+.mv-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 10px; }
+.mv-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; color: var(--text-main); margin-bottom: 6px; }
+.mv-body { font-size: 12.5px; color: var(--text-sub); line-height: 1.6; }
+.nilai-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 16px; }
+.nilai-card {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+  border-top: 3px solid transparent;
+  box-shadow: var(--shadow);
+}
+.nilai-icon { font-size: 22px; margin-bottom: 8px; }
+.nilai-name { font-weight: 500; font-size: 13.5px; color: var(--text-main); margin-bottom: 4px; }
+.nilai-desc { font-size: 12px; color: var(--text-sub); line-height: 1.5; }
+
+/* Timeline */
+.timeline-wrap { max-width: 680px; margin: 0 auto; position: relative; padding-left: 32px; }
+.timeline-line { position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--blue), var(--amber), var(--green)); }
+.tl-item { position: relative; margin-bottom: 20px; }
+.tl-dot { position: absolute; left: -26px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--surface); box-shadow: 0 0 0 2px var(--blue); }
+.tl-item.cng .tl-dot { box-shadow: 0 0 0 2px var(--amber); }
+.tl-item.maint .tl-dot { box-shadow: 0 0 0 2px var(--green); }
+.tl-item.eng .tl-dot { box-shadow: 0 0 0 2px #534AB7; }
+.tl-item.award .tl-dot { box-shadow: 0 0 0 2px #B53556; }
+.tl-year { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 12px; color: var(--blue); letter-spacing: 0.5px; margin-bottom: 4px; text-transform: uppercase; }
+.tl-item.cng .tl-year { color: var(--amber-dark); }
+.tl-item.maint .tl-year { color: var(--green); }
+.tl-item.eng .tl-year { color: #534AB7; }
+.tl-item.award .tl-year { color: #B53556; }
+.tl-card {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 13px 16px; box-shadow: var(--shadow);
+}
+.tl-name { font-weight: 500; font-size: 13.5px; color: var(--text-main); margin-bottom: 3px; }
+.tl-desc { font-size: 12px; color: var(--text-sub); line-height: 1.5; }
+.tl-badge {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  letter-spacing: 0.8px; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 3px; margin-bottom: 5px;
+}
+
+/* Org Chart */
+.org-wrap { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.org-level { display: flex; justify-content: center; gap: 14px; padding: 10px 0; }
+.org-card {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 12px 16px;
+  text-align: center; min-width: 140px; max-width: 160px;
+  box-shadow: var(--shadow);
+}
+.org-card.top { border-top: 3px solid var(--blue); min-width: 180px; }
+.org-card.mid { border-top: 3px solid var(--amber); }
+.org-card.dir { border-top: 3px solid var(--green); }
+.org-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 13px; margin: 0 auto 8px;
+}
+.org-name { font-weight: 500; font-size: 13px; color: var(--text-main); line-height: 1.2; }
+.org-role { font-size: 10.5px; color: var(--text-muted); margin-top: 3px; line-height: 1.3; }
+.org-line-v { width: 2px; height: 18px; background: var(--border); margin: 0 auto; }
+
+/* Sertifikasi */
+.cert-grid-about { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+.cert-card {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 18px;
+  display: flex; gap: 14px; align-items: flex-start;
+  box-shadow: var(--shadow);
+}
+.cert-ico { width: 44px; height: 44px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.cert-name { font-weight: 600; font-size: 14px; color: var(--text-main); margin-bottom: 3px; }
+.cert-issuer { font-size: 12px; color: var(--text-sub); margin-bottom: 6px; }
+.cert-valid {
+  font-size: 11px; font-weight: 500; color: #3B6D11;
+  background: #EAF3DE; padding: 2px 8px; border-radius: 3px; display: inline-block;
+}
+
+/* ==================================================================
+   PAGE 5 — KONTAK
+   ================================================================== */
+.contact-layout { display: grid; grid-template-columns: minmax(0,1fr) 300px; }
+.form-panel { background: var(--surface); padding: 28px 32px; }
+.panel-heading {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 20px; color: var(--text-main); margin-bottom: 4px;
+}
+.panel-sub { font-size: 12.5px; color: var(--text-sub); margin-bottom: 20px; line-height: 1.5; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.field { margin-bottom: 12px; }
+.field label {
+  display: block; font-size: 11.5px; font-weight: 500;
+  color: var(--text-sub); letter-spacing: 0.5px;
+  text-transform: uppercase; margin-bottom: 5px;
+}
+.field input, .field select, .field textarea {
+  width: 100%; font-family: 'Barlow', sans-serif; font-size: 13.5px;
+  padding: 9px 12px; border: 0.5px solid rgba(0,0,0,0.15);
+  border-radius: 6px; background: var(--bg); color: var(--text-main); outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--blue); box-shadow: 0 0 0 2px rgba(24,95,165,0.12);
+}
+.field textarea { resize: vertical; min-height: 90px; }
+.req-badge {
+  display: inline-block; font-size: 9px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  background: #E6F1FB; color: #0C447C;
+  padding: 2px 7px; border-radius: 3px; margin-left: 6px; vertical-align: middle;
+}
+.submit-row { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.form-note { font-size: 11px; color: var(--text-muted); margin-top: 10px; line-height: 1.5; }
+.success-box {
+  display: none; background: #EAF3DE;
+  border: 0.5px solid #97C459; border-radius: 8px;
+  padding: 16px 20px; margin-top: 14px; align-items: flex-start; gap: 12px;
+}
+.success-box.show { display: flex; }
+.success-title { font-weight: 500; font-size: 14px; color: #27500A; margin-bottom: 3px; }
+.success-desc { font-size: 12.5px; color: #3B6D11; line-height: 1.5; }
+
+.info-panel { background: var(--navy); padding: 28px; }
+.info-section { margin-bottom: 22px; }
+.info-label { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 10px; }
+.info-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.info-ico { width: 32px; height: 32px; background: rgba(255,255,255,0.08); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--amber); font-size: 16px; }
+.info-txt { font-size: 12.5px; color: rgba(255,255,255,0.75); line-height: 1.55; }
+.info-txt strong { color: #fff; font-weight: 500; display: block; font-size: 13px; margin-bottom: 1px; }
+.divider { border: none; border-top: 0.5px solid rgba(255,255,255,0.1); margin: 18px 0; }
+.person-card { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.person-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--blue); display: flex; align-items: center; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px;
+  color: #B5D4F4; flex-shrink: 0;
+}
+.person-name { font-size: 13px; font-weight: 500; color: #fff; }
+.person-role { font-size: 11px; color: rgba(255,255,255,0.5); }
+.person-phone { font-size: 12px; color: var(--amber); margin-top: 2px; }
+.hours-row {
+  display: flex; justify-content: space-between;
+  font-size: 12px; padding: 5px 0;
+  border-bottom: 0.5px solid rgba(255,255,255,0.07);
+}
+.hours-day { color: rgba(255,255,255,0.65); }
+.hours-time { color: #fff; font-weight: 500; }
+.hours-row.hari-kerja .hours-day,
+.hours-row.hari-kerja .hours-time { color: var(--amber); }
+.emergency-badge {
+  margin-top: 10px; display: flex; align-items: center; gap: 8px;
+  background: rgba(239,159,39,0.12); border-radius: 6px; padding: 9px 12px;
+  border: 0.5px solid rgba(239,159,39,0.3);
+}
+
+/* ==================================================================
+   PAGE 6 — WA TEMPLATE
+   ================================================================== */
+.wa-wrap { padding: 24px 32px; }
+.wa-tab-row { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.wa-tab {
+  padding: 7px 14px; border-radius: 6px;
+  border: 0.5px solid var(--border); background: var(--surface);
+  font-size: 12.5px; font-weight: 500; cursor: pointer;
+  color: var(--text-sub); transition: all 0.15s;
+  font-family: 'Barlow', sans-serif; display: flex; align-items: center; gap: 6px;
+}
+.wa-tab.on { background: #E6F1FB; border-color: #85B7EB; color: var(--navy-mid); }
+.wa-cols { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+.wa-form-box {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+}
+.wa-form-title { font-size: 13px; font-weight: 500; color: var(--text-main); margin-bottom: 14px; display: flex; align-items: center; gap: 7px; }
+.fld { margin-bottom: 11px; }
+.fld label { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-sub); margin-bottom: 4px; }
+.fld input, .fld select, .fld textarea {
+  width: 100%; font-family: 'Barlow', sans-serif; font-size: 13px;
+  padding: 8px 10px; border: 0.5px solid rgba(0,0,0,0.15);
+  border-radius: 6px; background: var(--bg); color: var(--text-main); outline: none;
+}
+.fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--blue-light); }
+.fld textarea { resize: vertical; min-height: 68px; }
+.wa-preview-box {
+  background: var(--surface); border: 0.5px solid var(--border);
+  border-radius: var(--radius); padding: 18px;
+  display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow);
+}
+.wa-preview-title { font-size: 13px; font-weight: 500; color: var(--text-main); display: flex; align-items: center; gap: 7px; }
+.wa-bubble {
+  background: #EAF3DE; border-radius: 10px; border-bottom-left-radius: 2px;
+  padding: 12px 14px; border: 0.5px solid #97C459;
+}
+.wa-text { font-size: 12.5px; color: #27500A; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
+.wa-time { font-size: 10.5px; color: #639922; text-align: right; margin-top: 6px; }
+.wa-action-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-copy {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 6px;
+  background: #27500A; color: #EAF3DE;
+  font-family: 'Barlow', sans-serif; font-size: 12.5px; font-weight: 500;
+  border: none; cursor: pointer;
+}
+.btn-wa-open {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 6px;
+  background: #EAF3DE; color: #27500A;
+  font-family: 'Barlow', sans-serif; font-size: 12.5px; font-weight: 500;
+  border: 0.5px solid #97C459; cursor: pointer;
+}
+.copied-notif {
+  font-size: 11.5px; color: var(--green);
+  display: none; align-items: center; gap: 4px; padding: 8px 0;
+}
+.copied-notif.show { display: flex; }
+.wa-tip {
+  font-size: 11.5px; color: var(--text-sub); line-height: 1.5;
+  background: var(--bg); border-radius: 0 6px 6px 0;
+  padding: 9px 12px; border-left: 3px solid var(--blue-light);
+}
+
+/* ==================================================================
+   RESPONSIVE BASICS
+   ================================================================== */
+@media (max-width: 768px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .proj-grid { grid-template-columns: 1fr; }
+  .svc-content-area { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .card-grid { grid-template-columns: 1fr; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .wa-cols { grid-template-columns: 1fr; }
+  .profil-grid { grid-template-columns: 1fr; }
+  .nilai-grid { grid-template-columns: 1fr 1fr; }
+  .cert-grid-about { grid-template-columns: 1fr; }
+  .hero-flex { flex-direction: column; align-items: flex-start; }
+  .stat-row { flex-wrap: wrap; }
+  .lp-hero-body { flex-direction: column; }
+  .navbar { padding: 0 16px; }
+  .lp-title { font-size: 36px; }
+  .field-row { grid-template-columns: 1fr; }
+  .cta-bar { flex-direction: column; align-items: flex-start; }
+  .detail-body { grid-template-columns: 1fr; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav class="navbar" aria-label="Navigasi utama">
+  <div class="logo" onclick="goTo('beranda')">
+    <div class="logo-icon">
+      <i class="ti ti-flame" style="color:#042C53; font-size:20px;" aria-hidden="true"></i>
+    </div>
+    <div class="logo-text">
+      NUSANTARA GAS ENERGY
+      <span class="logo-sub">Natural Gas Solutions</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a id="nav-beranda"   onclick="goTo('beranda')"   class="active">Beranda</a>
+    <a id="nav-layanan"   onclick="goTo('layanan')">Layanan</a>
+    <a id="nav-proyek"    onclick="goTo('proyek')">Proyek</a>
+    <a id="nav-tentang"   onclick="goTo('tentang')">Tentang</a>
+    <a id="nav-kontak"    onclick="goTo('kontak')" class="nav-cta">Hubungi Kami</a>
+  </div>
+</nav>
+
+<!-- ============================================================
+     PAGE 1 — BERANDA
+     ============================================================ -->
+<div id="page-beranda" class="page active">
+
+  <!-- Hero -->
+  <div class="lp-hero">
+    <div class="lp-hero-pattern"></div>
+    <div class="lp-hero-body">
+      <div class="lp-hero-left">
+        <div class="hero-badge">Solusi Energi Gas Bumi</div>
+        <h1 class="lp-title">
+          Infrastruktur Gas<br><span>Handal &amp; Efisien</span>
+        </h1>
+        <p class="lp-desc">
+          Spesialis pipeline gas bumi dan Compressed Natural Gas (CNG) untuk industri, komersial, dan transportasi. Bersertifikat BPH MIGAS dengan pengalaman lebih dari 15 tahun.
+        </p>
+        <div class="lp-btns">
+          <button class="btn btn-primary" onclick="goTo('layanan')">
+            <i class="ti ti-file-description" aria-hidden="true"></i> Lihat Layanan
+          </button>
+          <button class="btn btn-outline" onclick="goTo('proyek')">
+            Portofolio Proyek
+          </button>
+        </div>
+      </div>
+      <div class="lp-hero-right">
+        <div class="stat-pill"><span class="sp-num">200+</span><span class="sp-lbl">Proyek Selesai</span></div>
+        <div class="stat-pill"><span class="sp-num">500 km</span><span class="sp-lbl">Pipeline Terpasang</span></div>
+        <div class="stat-pill"><span class="sp-num">15+</span><span class="sp-lbl">Tahun Pengalaman</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticker -->
+  <div class="ticker" aria-label="Sertifikasi dan kemitraan">
+    <div class="ticker-item"><span class="ticker-dot"></span>Bersertifikat BPH MIGAS</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>ISO 9001:2015</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>OHSAS 18001</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Member APINDO</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Rekanan PLN &amp; PGN</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>24/7 Emergency Response</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Zero Accident Record</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>200+ Proyek Selesai</div>
+  </div>
+
+  <!-- Services mini -->
+  <div class="section-hd">
+    <p class="section-label">Layanan Utama</p>
+    <h2 class="section-title">Solusi Gas Bumi Terpadu</h2>
+  </div>
+  <div class="services-section">
+    <div class="services-grid">
+      <div class="svc-mini" onclick="goTo('layanan')">
+        <div class="svc-mini-icon"><i class="ti ti-line-dashed" aria-hidden="true"></i></div>
+        <div class="svc-mini-title">Gas Pipeline Construction</div>
+        <p class="svc-mini-desc">Perencanaan, instalasi, dan komisioning jaringan pipa gas bertekanan tinggi, menengah, dan rendah.</p>
+      </div>
+      <div class="svc-mini" onclick="goTo('layanan')" style="border-top-color:transparent;">
+        <div class="svc-mini-icon" style="background:#FFF3E0;color:#BA7517;"><i class="ti ti-gas-station" aria-hidden="true"></i></div>
+        <div class="svc-mini-title">CNG Station &amp; Distribution</div>
+        <p class="svc-mini-desc">Pembangunan SPBG, mother station, dan sistem distribusi CNG untuk kendaraan dan industri.</p>
+      </div>
+      <div class="svc-mini" onclick="goTo('layanan')">
+        <div class="svc-mini-icon" style="background:#EAF3DE;color:#3B6D11;"><i class="ti ti-settings-2" aria-hidden="true"></i></div>
+        <div class="svc-mini-title">Maintenance &amp; Inspection</div>
+        <p class="svc-mini-desc">Inspeksi, pigging, cathodic protection, dan perawatan berkala sistem perpipaan gas.</p>
+      </div>
+      <div class="svc-mini" onclick="goTo('layanan')">
+        <div class="svc-mini-icon" style="background:#FBEAF0;color:#993556;"><i class="ti ti-chart-dots-2" aria-hidden="true"></i></div>
+        <div class="svc-mini-title">Engineering &amp; Consulting</div>
+        <p class="svc-mini-desc">Front End Engineering Design (FEED), feasibility study, dan konsultasi teknis gas.</p>
+      </div>
+      <div class="svc-mini" onclick="goTo('layanan')">
+        <div class="svc-mini-icon" style="background:#E1F5EE;color:#0F6E56;"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+        <div class="svc-mini-title">Safety &amp; HSE Compliance</div>
+        <p class="svc-mini-desc">HSE management, HAZOP study, commissioning test, dan sertifikasi operasional BPH MIGAS.</p>
+      </div>
+      <div class="svc-mini" onclick="goTo('layanan')">
+        <div class="svc-mini-icon" style="background:#EEEDFE;color:#534AB7;"><i class="ti ti-tool" aria-hidden="true"></i></div>
+        <div class="svc-mini-title">Emergency Response 24/7</div>
+        <p class="svc-mini-desc">Tim siaga 24/7 untuk penanganan darurat kebocoran, perbaikan darurat, dan pemulihan sistem gas.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Projects -->
+  <div class="proj-section">
+    <p class="section-label">Portofolio</p>
+    <h2 class="section-title">Proyek Unggulan</h2>
+    <div class="proj-grid">
+      <div class="proj-mini" onclick="goTo('proyek')">
+        <div class="proj-bar"></div>
+        <div class="proj-body">
+          <div class="proj-tag">Gas Pipeline</div>
+          <div class="proj-name">Jaringan Distribusi Gas Industri Karawang</div>
+          <div class="proj-info">45 km &middot; 2023 &middot; Jawa Barat</div>
+        </div>
+      </div>
+      <div class="proj-mini" onclick="goTo('proyek')">
+        <div class="proj-bar cng"></div>
+        <div class="proj-body">
+          <div class="proj-tag cng">CNG Station</div>
+          <div class="proj-name">SPBG Bekasi Timur – Kapasitas 500 MMBtu/day</div>
+          <div class="proj-info">2 Unit &middot; 2023 &middot; Bekasi</div>
+        </div>
+      </div>
+      <div class="proj-mini" onclick="goTo('proyek')">
+        <div class="proj-bar"></div>
+        <div class="proj-body">
+          <div class="proj-tag">Gas Pipeline</div>
+          <div class="proj-name">Pipa Transmisi Gas Bumi Cilegon–Serang</div>
+          <div class="proj-info">120 km &middot; 2022 &middot; Banten</div>
+        </div>
+      </div>
+      <div class="proj-mini" onclick="goTo('proyek')">
+        <div class="proj-bar cng"></div>
+        <div class="proj-body">
+          <div class="proj-tag cng">CNG Distribution</div>
+          <div class="proj-name">Virtual Pipeline Kawasan Industri Purwakarta</div>
+          <div class="proj-info">12 unit truk CNG &middot; 2022 &middot; Jawa Barat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-bar">
+    <div>
+      <div class="cta-text">Siap Konsultasi Proyek Gas Anda?</div>
+      <div class="cta-sub">Tim engineering kami siap memberikan solusi terbaik</div>
+    </div>
+    <div class="cta-btns">
+      <button class="btn btn-outline" onclick="goTo('wa')">
+        <i class="ti ti-brand-whatsapp" aria-hidden="true"></i> WhatsApp
+      </button>
+      <button class="btn btn-primary" onclick="goTo('kontak')">
+        <i class="ti ti-mail" aria-hidden="true"></i> Kirim Inquiry
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-bar">
+    <div class="footer-text">&copy; 2025 PT. Nusantara Gas Energy. Semua hak cipta dilindungi.</div>
+    <div class="cert-pills"><span class="cpill">BPH MIGAS</span><span class="cpill">ISO 9001</span><span class="cpill">OHSAS 18001</span></div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE 2 — LAYANAN
+     ============================================================ -->
+<div id="page-layanan" class="page">
+
+  <div class="hero-strip">
+    <div class="breadcrumb">Beranda &rsaquo; <span>Layanan</span></div>
+    <div class="hero-flex">
+      <div>
+        <h1 class="page-title">Layanan Kami</h1>
+        <p class="page-sub">Solusi gas bumi terpadu dari perencanaan, konstruksi, hingga operasional dan pemeliharaan — bersertifikat MIGAS, 15+ tahun pengalaman.</p>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box"><span class="stat-num">6</span><span class="stat-lbl">Jenis Layanan</span></div>
+        <div class="stat-box"><span class="stat-num">500km</span><span class="stat-lbl">Pipeline</span></div>
+        <div class="stat-box"><span class="stat-num">200+</span><span class="stat-lbl">Proyek</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-bar" role="tablist">
+    <button class="ftab on" data-svc="all">Semua Layanan</button>
+    <button class="ftab" data-svc="pipeline">Gas Pipeline</button>
+    <button class="ftab" data-svc="cng">CNG</button>
+    <button class="ftab" data-svc="maintenance">Maintenance</button>
+    <button class="ftab" data-svc="engineering">Engineering</button>
+    <button class="ftab" data-svc="safety">Safety &amp; HSE</button>
+  </div>
+
+  <div class="svc-content-area">
+    <div id="svc-list">
+
+      <!-- PIPELINE -->
+      <article class="service-card" data-cat="pipeline">
+        <div class="sc-head">
+          <div class="sc-icon" style="background:#E6F1FB;color:#185FA5;" aria-hidden="true"><i class="ti ti-line-dashed"></i></div>
+          <div>
+            <div class="sc-name">Gas Pipeline Construction</div>
+            <div class="sc-tagline">Perencanaan, instalasi &amp; komisioning jaringan pipa gas bumi</div>
+            <div class="sc-badges">
+              <span class="badge badge-blue">Tekanan Tinggi</span>
+              <span class="badge badge-blue">Tekanan Menengah</span>
+              <span class="badge badge-blue">Tekanan Rendah</span>
+            </div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <p class="sc-desc">Kami menangani konstruksi jaringan distribusi dan transmisi gas bumi dari hulu ke hilir — mulai dari survei rute, FEED, pengadaan material, instalasi pipa, hingga pressure test dan komisioning. Dikerjakan sesuai standar SNI, ASME B31.8, dan regulasi BPH MIGAS.</p>
+          <div>
+            <div class="sc-sect-title">Lingkup Pekerjaan</div>
+            <ul class="sc-list">
+              <li><i class="ti ti-check" style="color:#185FA5;" aria-hidden="true"></i>Survei rute &amp; studi kelayakan</li>
+              <li><i class="ti ti-check" style="color:#185FA5;" aria-hidden="true"></i>FEED &amp; detailed engineering</li>
+              <li><i class="ti ti-check" style="color:#185FA5;" aria-hidden="true"></i>Pengadaan pipa API 5L &amp; fitting</li>
+              <li><i class="ti ti-check" style="color:#185FA5;" aria-hidden="true"></i>Pengelasan &amp; NDT inspection</li>
+              <li><i class="ti ti-check" style="color:#185FA5;" aria-hidden="true"></i>Hydrostatic / pneumatic test</li>
+              <li><i class="ti ti-check" style="color:#185FA5;" aria-hidden="true"></i>Komisioning &amp; serah terima</li>
+            </ul>
+          </div>
+          <div>
+            <div class="sc-sect-title">Spesifikasi Teknis</div>
+            <ul class="sc-list">
+              <li><i class="ti ti-check" style="color:#185FA5;" aria-hidden="true"></i>Diameter: 2&rdquo; – 36&rdquo; nominal</li>
+              <li><i class="ti ti-check" style="color:#185FA5;" aria-hidden="true"></i>Tekanan operasi: s/d 100 bar</li>
+              <li><i class="ti ti-check" style="color:#185FA5;" aria-hidden="true"></i>Material: CS, Stainless, PE80/100</li>
+              <li><i class="ti ti-check" style="color:#185FA5;" aria-hidden="true"></i>Coating 3LPE anti-korosi</li>
+              <li><i class="ti ti-check" style="color:#185FA5;" aria-hidden="true"></i>HDD crossing jalan &amp; sungai</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sc-foot">
+          <span class="sc-note"><i class="ti ti-clock" aria-hidden="true"></i>Termasuk paket EPC penuh</span>
+          <button class="btn btn-blue" onclick="goTo('kontak')"><i class="ti ti-send" aria-hidden="true"></i>Minta Penawaran</button>
+        </div>
+      </article>
+
+      <!-- CNG -->
+      <article class="service-card" data-cat="cng">
+        <div class="sc-head">
+          <div class="sc-icon" style="background:#FAEEDA;color:#BA7517;" aria-hidden="true"><i class="ti ti-gas-station"></i></div>
+          <div>
+            <div class="sc-name">CNG Station &amp; Distribution</div>
+            <div class="sc-tagline">Pembangunan SPBG, mother station, dan sistem distribusi CNG</div>
+            <div class="sc-badges">
+              <span class="badge badge-amber">Mother Station</span>
+              <span class="badge badge-amber">SPBG Publik</span>
+              <span class="badge badge-amber">Virtual Pipeline</span>
+            </div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <p class="sc-desc">Kami menyediakan layanan lengkap pembangunan stasiun CNG dari mother station hingga daughter/mobile unit. Mencakup engineering, pengadaan compressor &amp; storage, instalasi mekanikal-elektrikal, hingga commissioning dan sertifikasi operasional BPH MIGAS.</p>
+          <div>
+            <div class="sc-sect-title">Jenis Fasilitas</div>
+            <ul class="sc-list">
+              <li><i class="ti ti-check" style="color:#BA7517;" aria-hidden="true"></i>Mother Station (CNG filling)</li>
+              <li><i class="ti ti-check" style="color:#BA7517;" aria-hidden="true"></i>Daughter Station</li>
+              <li><i class="ti ti-check" style="color:#BA7517;" aria-hidden="true"></i>SPBG Publik &amp; Swasta</li>
+              <li><i class="ti ti-check" style="color:#BA7517;" aria-hidden="true"></i>Mobile Refueling Unit (MRU)</li>
+              <li><i class="ti ti-check" style="color:#BA7517;" aria-hidden="true"></i>Virtual Pipeline (tube trailer)</li>
+            </ul>
+          </div>
+          <div>
+            <div class="sc-sect-title">Kapasitas &amp; Tekanan</div>
+            <ul class="sc-list">
+              <li><i class="ti ti-check" style="color:#BA7517;" aria-hidden="true"></i>50 – 2.000 MMBtu/hari</li>
+              <li><i class="ti ti-check" style="color:#BA7517;" aria-hidden="true"></i>Filling pressure: 200 – 250 bar</li>
+              <li><i class="ti ti-check" style="color:#BA7517;" aria-hidden="true"></i>Fast-fill &amp; slow-fill system</li>
+              <li><i class="ti ti-check" style="color:#BA7517;" aria-hidden="true"></i>Sistem SCADA terintegrasi</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sc-foot">
+          <span class="sc-note"><i class="ti ti-clock" aria-hidden="true"></i>Termasuk pendampingan izin BPH MIGAS</span>
+          <button class="btn btn-blue" onclick="goTo('kontak')"><i class="ti ti-send" aria-hidden="true"></i>Minta Penawaran</button>
+        </div>
+      </article>
+
+      <!-- MAINTENANCE -->
+      <article class="service-card" data-cat="maintenance">
+        <div class="sc-head">
+          <div class="sc-icon" style="background:#EAF3DE;color:#3B6D11;" aria-hidden="true"><i class="ti ti-settings-2"></i></div>
+          <div>
+            <div class="sc-name">Maintenance &amp; Inspection</div>
+            <div class="sc-tagline">Inspeksi, pigging, cathodic protection &amp; perawatan berkala</div>
+            <div class="sc-badges">
+              <span class="badge badge-green">Pigging</span>
+              <span class="badge badge-green">ILI</span>
+              <span class="badge badge-green">Cathodic Protection</span>
+            </div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <p class="sc-desc">Layanan pemeliharaan komprehensif untuk menjaga integritas dan keandalan sistem perpipaan gas. Kami menggunakan teknologi Intelligent Pigging (ILI) dan Magnetic Flux Leakage (MFL) untuk deteksi dini anomali dan korosi.</p>
+          <div>
+            <div class="sc-sect-title">Layanan Utama</div>
+            <ul class="sc-list">
+              <li><i class="ti ti-check" style="color:#3B6D11;" aria-hidden="true"></i>Inspeksi visual &amp; NDT berkala</li>
+              <li><i class="ti ti-check" style="color:#3B6D11;" aria-hidden="true"></i>Intelligent pigging &amp; MFL</li>
+              <li><i class="ti ti-check" style="color:#3B6D11;" aria-hidden="true"></i>Cathodic protection system</li>
+              <li><i class="ti ti-check" style="color:#3B6D11;" aria-hidden="true"></i>Valve &amp; fitting maintenance</li>
+              <li><i class="ti ti-check" style="color:#3B6D11;" aria-hidden="true"></i>Laporan integritas pipeline</li>
+            </ul>
+          </div>
+          <div>
+            <div class="sc-sect-title">Kontrak Layanan</div>
+            <ul class="sc-list">
+              <li><i class="ti ti-check" style="color:#3B6D11;" aria-hidden="true"></i>Kontrak tahunan &amp; multi-tahun</li>
+              <li><i class="ti ti-check" style="color:#3B6D11;" aria-hidden="true"></i>Tim resident engineer</li>
+              <li><i class="ti ti-check" style="color:#3B6D11;" aria-hidden="true"></i>Emergency response 24/7</li>
+              <li><i class="ti ti-check" style="color:#3B6D11;" aria-hidden="true"></i>Pelaporan CMMS digital</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sc-foot">
+          <span class="sc-note"><i class="ti ti-clock" aria-hidden="true"></i>Kontrak mulai 1 tahun</span>
+          <button class="btn btn-blue" onclick="goTo('kontak')"><i class="ti ti-send" aria-hidden="true"></i>Minta Penawaran</button>
+        </div>
+      </article>
+
+      <!-- ENGINEERING -->
+      <article class="service-card" data-cat="engineering">
+        <div class="sc-head">
+          <div class="sc-icon" style="background:#E1F5EE;color:#0F6E56;" aria-hidden="true"><i class="ti ti-chart-dots-2"></i></div>
+          <div>
+            <div class="sc-name">Engineering &amp; Consulting</div>
+            <div class="sc-tagline">FEED, feasibility study &amp; konsultasi teknis gas</div>
+            <div class="sc-badges">
+              <span class="badge badge-teal">FEED</span>
+              <span class="badge badge-teal">Feasibility Study</span>
+              <span class="badge badge-teal">HAZOP</span>
+            </div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <p class="sc-desc">Tim engineer berpengalaman kami menyediakan layanan konsultasi teknis dari studi kelayakan, FEED (Front End Engineering Design), hingga detailed engineering design (DED) yang siap untuk konstruksi maupun keperluan perizinan MIGAS.</p>
+          <div>
+            <div class="sc-sect-title">Lingkup Konsultasi</div>
+            <ul class="sc-list">
+              <li><i class="ti ti-check" style="color:#0F6E56;" aria-hidden="true"></i>Studi kelayakan teknis &amp; ekonomis</li>
+              <li><i class="ti ti-check" style="color:#0F6E56;" aria-hidden="true"></i>FEED &amp; Detailed Engineering Design</li>
+              <li><i class="ti ti-check" style="color:#0F6E56;" aria-hidden="true"></i>P&amp;ID &amp; Process Flow Diagram</li>
+              <li><i class="ti ti-check" style="color:#0F6E56;" aria-hidden="true"></i>HAZOP &amp; SIL assessment</li>
+              <li><i class="ti ti-check" style="color:#0F6E56;" aria-hidden="true"></i>BOQ, estimasi CAPEX &amp; OPEX</li>
+            </ul>
+          </div>
+          <div>
+            <div class="sc-sect-title">Deliverable</div>
+            <ul class="sc-list">
+              <li><i class="ti ti-check" style="color:#0F6E56;" aria-hidden="true"></i>Dokumen engineering lengkap</li>
+              <li><i class="ti ti-check" style="color:#0F6E56;" aria-hidden="true"></i>Paket dokumen tender</li>
+              <li><i class="ti ti-check" style="color:#0F6E56;" aria-hidden="true"></i>Dokumen izin BPH MIGAS</li>
+              <li><i class="ti ti-check" style="color:#0F6E56;" aria-hidden="true"></i>Presentasi ke pemangku kepentingan</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sc-foot">
+          <span class="sc-note"><i class="ti ti-clock" aria-hidden="true"></i>Dapat dikombinasikan dengan EPC</span>
+          <button class="btn btn-blue" onclick="goTo('kontak')"><i class="ti ti-send" aria-hidden="true"></i>Minta Penawaran</button>
+        </div>
+      </article>
+
+      <!-- SAFETY -->
+      <article class="service-card" data-cat="safety">
+        <div class="sc-head">
+          <div class="sc-icon" style="background:#EEEDFE;color:#534AB7;" aria-hidden="true"><i class="ti ti-shield-check"></i></div>
+          <div>
+            <div class="sc-name">Safety, HSE &amp; Commissioning</div>
+            <div class="sc-tagline">Manajemen K3LL, HAZOP study, commissioning test &amp; sertifikasi operasional</div>
+            <div class="sc-badges">
+              <span class="badge badge-purple">HSE Management</span>
+              <span class="badge badge-purple">HAZOP</span>
+              <span class="badge badge-purple">Commissioning</span>
+            </div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <p class="sc-desc">Keselamatan adalah prioritas utama di setiap proyek gas. Kami menyediakan layanan HSE terintegrasi — dari penyusunan dokumen K3LL, safety induction, hingga pendampingan sertifikasi operasional fasilitas gas oleh Dirjen MIGAS.</p>
+          <div>
+            <div class="sc-sect-title">Layanan Safety</div>
+            <ul class="sc-list">
+              <li><i class="ti ti-check" style="color:#534AB7;" aria-hidden="true"></i>HAZOP &amp; SIL assessment</li>
+              <li><i class="ti ti-check" style="color:#534AB7;" aria-hidden="true"></i>Job Safety Analysis (JSA)</li>
+              <li><i class="ti ti-check" style="color:#534AB7;" aria-hidden="true"></i>Emergency Response Plan</li>
+              <li><i class="ti ti-check" style="color:#534AB7;" aria-hidden="true"></i>Safety induction &amp; pelatihan</li>
+              <li><i class="ti ti-check" style="color:#534AB7;" aria-hidden="true"></i>Audit K3LL internal</li>
+            </ul>
+          </div>
+          <div>
+            <div class="sc-sect-title">Komisioning &amp; Sertifikasi</div>
+            <ul class="sc-list">
+              <li><i class="ti ti-check" style="color:#534AB7;" aria-hidden="true"></i>Pre-commissioning &amp; purging</li>
+              <li><i class="ti ti-check" style="color:#534AB7;" aria-hidden="true"></i>Gas tightness test</li>
+              <li><i class="ti ti-check" style="color:#534AB7;" aria-hidden="true"></i>Performance test &amp; tuning</li>
+              <li><i class="ti ti-check" style="color:#534AB7;" aria-hidden="true"></i>Pendampingan sidang teknis MIGAS</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sc-foot">
+          <span class="sc-note"><i class="ti ti-clock" aria-hidden="true"></i>Dapat digabung dengan paket EPC</span>
+          <button class="btn btn-blue" onclick="goTo('kontak')"><i class="ti ti-send" aria-hidden="true"></i>Minta Penawaran</button>
+        </div>
+      </article>
+
+    </div><!-- /svc-list -->
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="side-card">
+        <div class="side-title"><i class="ti ti-award" style="color:var(--amber);" aria-hidden="true"></i>Sertifikasi &amp; Izin</div>
+        <div class="cert-grid-side">
+          <div class="cert-pill-side"><div class="cert-pill-name">BPH MIGAS</div><div class="cert-pill-sub">Konstruksi &amp; Operasi</div></div>
+          <div class="cert-pill-side"><div class="cert-pill-name">ISO 9001</div><div class="cert-pill-sub">:2015</div></div>
+          <div class="cert-pill-side"><div class="cert-pill-name">OHSAS</div><div class="cert-pill-sub">18001</div></div>
+          <div class="cert-pill-side"><div class="cert-pill-name">IUJPTL</div><div class="cert-pill-sub">Instalasi Gas</div></div>
+        </div>
+      </div>
+      <div class="side-card">
+        <div class="side-title"><i class="ti ti-users" style="color:var(--blue);" aria-hidden="true"></i>Mengapa Kami?</div>
+        <div class="side-item">
+          <div class="side-dot" style="background:#E6F1FB;color:#185FA5;"><i class="ti ti-shield" aria-hidden="true"></i></div>
+          <div><div class="side-label">Zero accident record</div><div class="side-desc">Lebih dari 3 juta man-hours tanpa kecelakaan fatal</div></div>
+        </div>
+        <div class="side-item">
+          <div class="side-dot" style="background:#EAF3DE;color:#3B6D11;"><i class="ti ti-clock" aria-hidden="true"></i></div>
+          <div><div class="side-label">On-time delivery</div><div class="side-desc">96% proyek selesai tepat waktu sejak 2019</div></div>
+        </div>
+        <div class="side-item">
+          <div class="side-dot" style="background:#FAEEDA;color:#BA7517;"><i class="ti ti-tool" aria-hidden="true"></i></div>
+          <div><div class="side-label">Peralatan sendiri</div><div class="side-desc">Armada alat berat &amp; ILI tool milik perusahaan</div></div>
+        </div>
+        <div class="side-item">
+          <div class="side-dot" style="background:#E1F5EE;color:#0F6E56;"><i class="ti ti-headset" aria-hidden="true"></i></div>
+          <div><div class="side-label">Dukungan purna jual</div><div class="side-desc">Tim after-sales &amp; emergency 24/7</div></div>
+        </div>
+      </div>
+      <div class="side-card" style="background:var(--navy);border-color:var(--navy);">
+        <div style="font-size:13.5px;font-weight:500;color:#fff;margin-bottom:8px;">Butuh konsultasi teknis?</div>
+        <div style="font-size:12.5px;color:rgba(255,255,255,.6);margin-bottom:14px;line-height:1.5;">Tim engineer kami siap merespons dalam 24 jam kerja.</div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="goTo('kontak')"><i class="ti ti-mail" aria-hidden="true"></i>Hubungi Kami</button>
+      </div>
+    </aside>
+  </div><!-- /svc-content-area -->
+
+  <div class="cta-bar">
+    <div>
+      <div class="cta-text">Siap berdiskusi tentang proyek Anda?</div>
+      <div class="cta-sub">Konsultasi teknis gratis — tim engineer kami siap merespons dalam 24 jam</div>
+    </div>
+    <div class="cta-btns">
+      <button class="btn btn-wa" onclick="goTo('wa')"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i>Chat WA</button>
+      <button class="btn btn-primary" onclick="goTo('kontak')"><i class="ti ti-file-description" aria-hidden="true"></i>Minta Penawaran</button>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <div class="footer-text">&copy; 2025 PT. Nusantara Gas Energy. Semua hak cipta dilindungi.</div>
+    <div class="cert-pills"><span class="cpill">BPH MIGAS</span><span class="cpill">ISO 9001</span><span class="cpill">OHSAS 18001</span></div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE 3 — PROYEK
+     ============================================================ -->
+<div id="page-proyek" class="page">
+
+  <div class="hero-strip">
+    <div class="breadcrumb">Beranda &rsaquo; <span>Portofolio Proyek</span></div>
+    <div class="hero-flex">
+      <div>
+        <h1 class="page-title">Portofolio Proyek</h1>
+        <p class="page-sub">Rekam jejak lebih dari 200 proyek gas bumi yang telah diselesaikan di seluruh Indonesia sejak 2008.</p>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box"><span class="stat-num">200+</span><span class="stat-lbl">Total Proyek</span></div>
+        <div class="stat-box"><span class="stat-num">500km</span><span class="stat-lbl">Pipeline</span></div>
+        <div class="stat-box"><span class="stat-num">32</span><span class="stat-lbl">Klien Aktif</span></div>
+        <div class="stat-box"><span class="stat-num">15</span><span class="stat-lbl">Provinsi</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="filter-row">
+      <button class="ftag on" onclick="filterProy('all',this)">Semua</button>
+      <button class="ftag" onclick="filterProy('pipeline',this)">Gas Pipeline</button>
+      <button class="ftag" onclick="filterProy('cng',this)">CNG Station</button>
+      <button class="ftag" onclick="filterProy('maintenance',this)">Maintenance</button>
+      <button class="ftag" onclick="filterProy('engineering',this)">Engineering</button>
+    </div>
+    <div class="sort-row">
+      <span class="sort-label">Urutkan:</span>
+      <select class="sort-sel" onchange="sortProy(this.value)">
+        <option value="year">Terbaru</option>
+        <option value="name">Nama A–Z</option>
+        <option value="scale">Skala Terbesar</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card-grid" id="card-grid"></div>
+
+  <!-- Detail Overlay -->
+  <div class="detail-overlay" id="detail-overlay">
+    <div class="detail-box">
+      <div class="detail-head">
+        <div>
+          <div class="detail-title" id="det-title"></div>
+          <div class="detail-sub" id="det-sub"></div>
+        </div>
+        <button class="close-btn" onclick="closeDetail()" aria-label="Tutup detail">&#x2715;</button>
+      </div>
+      <div class="detail-body" id="det-body"></div>
+      <div class="det-foot">
+        <button class="btn" style="background:var(--bg);border:0.5px solid var(--border);color:var(--text-sub);" onclick="closeDetail()">Tutup</button>
+        <button class="btn btn-blue" onclick="inquiryFromDetail()"><i class="ti ti-send" aria-hidden="true"></i>Minta Penawaran Serupa</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-bar">
+    <div>
+      <div class="cta-text">Proyek Anda bisa menjadi yang berikutnya</div>
+      <div class="cta-sub">Konsultasi teknis gratis — respons dalam 24 jam kerja</div>
+    </div>
+    <div class="cta-btns">
+      <button class="btn btn-wa" onclick="goTo('wa')"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i>Chat WA</button>
+      <button class="btn btn-primary" onclick="goTo('kontak')"><i class="ti ti-file-description" aria-hidden="true"></i>Hubungi Kami</button>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <div class="footer-text">&copy; 2025 PT. Nusantara Gas Energy. Semua hak cipta dilindungi.</div>
+    <div class="cert-pills"><span class="cpill">BPH MIGAS</span><span class="cpill">ISO 9001</span><span class="cpill">OHSAS 18001</span></div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE 4 — TENTANG
+     ============================================================ -->
+<div id="page-tentang" class="page">
+
+  <div class="hero-strip">
+    <div class="breadcrumb">Beranda &rsaquo; <span>Tentang Kami</span></div>
+    <div class="hero-flex">
+      <div>
+        <h1 class="page-title">Tentang Kami</h1>
+        <p class="page-sub">Mengenal lebih jauh PT. Nusantara Gas Energy — visi, misi, sejarah, dan tim yang berdedikasi untuk infrastruktur gas bumi Indonesia.</p>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box"><span class="stat-num">2008</span><span class="stat-lbl">Berdiri</span></div>
+        <div class="stat-box"><span class="stat-num">350+</span><span class="stat-lbl">Karyawan</span></div>
+        <div class="stat-box"><span class="stat-num">85</span><span class="stat-lbl">Tenaga Ahli</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-nav-about">
+    <button class="tnav on" onclick="showAboutTab('profil',this)">Profil &amp; Misi</button>
+    <button class="tnav" onclick="showAboutTab('sejarah',this)">Sejarah</button>
+    <button class="tnav" onclick="showAboutTab('struktur',this)">Struktur Organisasi</button>
+    <button class="tnav" onclick="showAboutTab('sertifikasi',this)">Sertifikasi</button>
+  </div>
+
+  <!-- Profil & Misi -->
+  <div class="about-section on" id="about-profil">
+    <div class="profil-grid">
+      <div>
+        <div class="prose-card">
+          <p class="prose-label">Profil Perusahaan</p>
+          <h2 class="prose-title">PT. Nusantara Gas Energy</h2>
+          <div class="prose-body">
+            <p>PT. Nusantara Gas Energy (NGE) adalah perusahaan jasa konstruksi dan operasi infrastruktur gas bumi yang berdiri sejak tahun 2008 di Jakarta. Kami bergerak di bidang EPC (Engineering, Procurement, Construction) jaringan pipa gas, pembangunan fasilitas CNG, serta layanan inspeksi dan pemeliharaan sistem gas industri.</p>
+            <p>Dengan lebih dari 200 proyek yang berhasil diselesaikan dan 500 km pipeline terpasang di seluruh Indonesia, NGE telah menjadi salah satu kontraktor gas bumi terpercaya yang dipercaya oleh PGN, Pertamina, PLN, serta berbagai kawasan industri besar di Jawa dan Kalimantan.</p>
+            <p>Kami beroperasi berdasarkan prinsip keselamatan, kualitas, dan kepercayaan — dengan rekam jejak zero fatal accident dan tingkat kepuasan pelanggan lebih dari 97%.</p>
+          </div>
+        </div>
+        <div class="nilai-grid" style="margin-top:16px;">
+          <div class="nilai-card" style="border-top-color:#185FA5;">
+            <div class="nilai-icon">🛡️</div>
+            <div class="nilai-name">Safety First</div>
+            <div class="nilai-desc">Keselamatan di atas segalanya dalam setiap pekerjaan</div>
+          </div>
+          <div class="nilai-card" style="border-top-color:#EF9F27;">
+            <div class="nilai-icon">⭐</div>
+            <div class="nilai-name">Kualitas</div>
+            <div class="nilai-desc">Standar teknis tertinggi sesuai regulasi MIGAS</div>
+          </div>
+          <div class="nilai-card" style="border-top-color:#3B6D11;">
+            <div class="nilai-icon">🤝</div>
+            <div class="nilai-name">Kepercayaan</div>
+            <div class="nilai-desc">Rekam jejak yang teruji selama 15+ tahun</div>
+          </div>
+          <div class="nilai-card" style="border-top-color:#534AB7;">
+            <div class="nilai-icon">💡</div>
+            <div class="nilai-name">Inovasi</div>
+            <div class="nilai-desc">Teknologi terkini untuk solusi gas yang efisien</div>
+          </div>
+          <div class="nilai-card" style="border-top-color:#0F6E56;">
+            <div class="nilai-icon">🌱</div>
+            <div class="nilai-name">Sustainability</div>
+            <div class="nilai-desc">Gas bumi sebagai energi transisi bersih</div>
+          </div>
+          <div class="nilai-card" style="border-top-color:#B53556;">
+            <div class="nilai-icon">🚀</div>
+            <div class="nilai-name">Profesional</div>
+            <div class="nilai-desc">Tim bersertifikat dengan kompetensi tervalidasi</div>
+          </div>
+        </div>
+      </div>
+      <div class="mv-stack">
+        <div class="mv-card">
+          <div class="mv-icon" style="background:#E6F1FB;color:#185FA5;"><i class="ti ti-eye" aria-hidden="true"></i></div>
+          <div class="mv-title">Visi</div>
+          <div class="mv-body">Menjadi perusahaan infrastruktur gas bumi terkemuka di Asia Tenggara yang diakui atas keunggulan teknis, keselamatan kerja, dan kontribusi terhadap ketahanan energi nasional.</div>
+        </div>
+        <div class="mv-card">
+          <div class="mv-icon" style="background:#EAF3DE;color:#3B6D11;"><i class="ti ti-target" aria-hidden="true"></i></div>
+          <div class="mv-title">Misi</div>
+          <div class="mv-body">
+            <ul style="list-style:disc;padding-left:16px;font-size:12.5px;line-height:1.65;color:var(--text-sub);">
+              <li>Menyediakan jasa EPC gas berkualitas tinggi yang memenuhi standar internasional</li>
+              <li>Mengutamakan keselamatan, kesehatan kerja, dan perlindungan lingkungan</li>
+              <li>Membangun kemitraan jangka panjang berbasis kepercayaan dan transparansi</li>
+              <li>Mengembangkan SDM kompeten dan berdedikasi</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sejarah -->
+  <div class="about-section" id="about-sejarah">
+    <div class="timeline-wrap">
+      <div class="timeline-line"></div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2008 — Pendirian</div>
+        <div class="tl-card">
+          <span class="tl-badge" style="background:#E6F1FB;color:#0C447C;">Gas Pipeline</span>
+          <div class="tl-name">NGE Berdiri di Jakarta</div>
+          <div class="tl-desc">Didirikan oleh tim engineer gas berpengalaman, fokus awal pada konstruksi jaringan distribusi gas bertekanan menengah untuk kawasan industri.</div>
+        </div>
+      </div>
+      <div class="tl-item cng">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2011 — Ekspansi CNG</div>
+        <div class="tl-card">
+          <span class="tl-badge" style="background:#FAEEDA;color:#633806;">CNG</span>
+          <div class="tl-name">Memasuki Bisnis CNG Station</div>
+          <div class="tl-desc">Membangun SPBG pertama di Bekasi, menandai ekspansi ke segmen Compressed Natural Gas untuk armada kendaraan dan industri.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2014 — Sertifikasi ISO</div>
+        <div class="tl-card">
+          <span class="tl-badge" style="background:#E6F1FB;color:#0C447C;">Sertifikasi</span>
+          <div class="tl-name">Meraih ISO 9001 &amp; OHSAS 18001</div>
+          <div class="tl-desc">Komitmen terhadap sistem manajemen mutu dan K3 dikukuhkan dengan sertifikasi internasional dari TÜV Rheinland dan Bureau Veritas.</div>
+        </div>
+      </div>
+      <div class="tl-item eng">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2017 — Proyek Strategis</div>
+        <div class="tl-card">
+          <span class="tl-badge" style="background:#EEEDFE;color:#3E3794;">Engineering</span>
+          <div class="tl-name">Transmisi Gas Cilegon–Serang 120 km</div>
+          <div class="tl-desc">Menyelesaikan proyek transmisi gas terpanjang — 120 km jaringan bertekanan tinggi yang menghubungkan kawasan industri Cilegon dan Serang.</div>
+        </div>
+      </div>
+      <div class="tl-item maint">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2020 — O&M Services</div>
+        <div class="tl-card">
+          <span class="tl-badge" style="background:#EAF3DE;color:#27500A;">Maintenance</span>
+          <div class="tl-name">Peluncuran Divisi O&amp;M</div>
+          <div class="tl-desc">Membentuk divisi khusus Operations &amp; Maintenance dengan layanan kontrak tahunan untuk klien industri dan perusahaan gas nasional.</div>
+        </div>
+      </div>
+      <div class="tl-item award">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2023 — Penghargaan</div>
+        <div class="tl-card">
+          <span class="tl-badge" style="background:#FBEAF0;color:#B53556;">Award</span>
+          <div class="tl-name">Best Gas Contractor — ESDM Award 2023</div>
+          <div class="tl-desc">Meraih penghargaan Best Gas Infrastructure Contractor dari Kementerian ESDM atas kontribusi dalam ketahanan energi gas nasional.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Struktur Organisasi -->
+  <div class="about-section" id="about-struktur">
+    <div class="org-wrap">
+      <div class="org-level">
+        <div class="org-card top">
+          <div class="org-avatar" style="background:#E6F1FB;color:#0C447C;">BW</div>
+          <div class="org-name">Bambang Wicaksono, M.T.</div>
+          <div class="org-role">Direktur Utama</div>
+        </div>
+      </div>
+      <div class="org-line-v"></div>
+      <div class="org-level" style="gap:24px;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div class="org-card mid">
+            <div class="org-avatar" style="background:#E6F1FB;color:#0C447C;">SR</div>
+            <div class="org-name">Surya Riyadi, S.T.</div>
+            <div class="org-role">Direktur Teknik &amp; Operasi</div>
+          </div>
+          <div class="org-line-v"></div>
+          <div style="display:flex;gap:10px;">
+            <div class="org-card dir" style="min-width:120px;max-width:130px;">
+              <div class="org-avatar" style="width:30px;height:30px;font-size:11px;background:#E6F1FB;color:#185FA5;">EPC</div>
+              <div class="org-name" style="font-size:11.5px;">Engineering</div>
+              <div class="org-role">EPC Dept.</div>
+            </div>
+            <div class="org-card dir" style="min-width:120px;max-width:130px;border-top-color:#EF9F27;">
+              <div class="org-avatar" style="width:30px;height:30px;font-size:11px;background:#FAEEDA;color:#BA7517;">O&amp;M</div>
+              <div class="org-name" style="font-size:11.5px;">Operations</div>
+              <div class="org-role">&amp; Maintenance</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div class="org-card mid">
+            <div class="org-avatar" style="background:#FAEEDA;color:#633806;">RP</div>
+            <div class="org-name">Rina Permatasari, M.B.A.</div>
+            <div class="org-role">Direktur Bisnis &amp; Keuangan</div>
+          </div>
+          <div class="org-line-v"></div>
+          <div style="display:flex;gap:10px;">
+            <div class="org-card dir" style="min-width:120px;max-width:130px;border-top-color:#534AB7;">
+              <div class="org-avatar" style="width:30px;height:30px;font-size:11px;background:#EEEDFE;color:#534AB7;">BD</div>
+              <div class="org-name" style="font-size:11.5px;">Business</div>
+              <div class="org-role">Development</div>
+            </div>
+            <div class="org-card dir" style="min-width:120px;max-width:130px;border-top-color:#B53556;">
+              <div class="org-avatar" style="width:30px;height:30px;font-size:11px;background:#FBEAF0;color:#B53556;">KU</div>
+              <div class="org-name" style="font-size:11.5px;">Keuangan</div>
+              <div class="org-role">&amp; Akuntansi</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div class="org-card mid">
+            <div class="org-avatar" style="background:#FAEEDA;color:#633806;">AW</div>
+            <div class="org-name">Agus Wibowo, S.T.</div>
+            <div class="org-role">Direktur HSE &amp; QA/QC</div>
+          </div>
+          <div class="org-line-v"></div>
+          <div style="display:flex;gap:10px;">
+            <div class="org-card dir" style="min-width:120px;max-width:130px;border-top-color:#3B6D11;">
+              <div class="org-avatar" style="width:30px;height:30px;font-size:11px;background:#EAF3DE;color:#3B6D11;">HS</div>
+              <div class="org-name" style="font-size:11.5px;">HSE</div>
+              <div class="org-role">Dept.</div>
+            </div>
+            <div class="org-card dir" style="min-width:120px;max-width:130px;border-top-color:#0F6E56;">
+              <div class="org-avatar" style="width:30px;height:30px;font-size:11px;background:#E1F5EE;color:#0F6E56;">QA</div>
+              <div class="org-name" style="font-size:11.5px;">QA / QC</div>
+              <div class="org-role">Dept.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sertifikasi -->
+  <div class="about-section" id="about-sertifikasi">
+    <div class="cert-grid-about">
+      <div class="cert-card">
+        <div class="cert-ico" style="background:#E6F1FB;color:#185FA5;"><i class="ti ti-certificate" aria-hidden="true"></i></div>
+        <div>
+          <div class="cert-name">Izin Usaha BPH MIGAS</div>
+          <div class="cert-issuer">Badan Pengatur Hilir Minyak &amp; Gas Bumi — Kementerian ESDM RI</div>
+          <span class="cert-valid"><i class="ti ti-circle-check" style="font-size:12px;vertical-align:-1px;" aria-hidden="true"></i> Berlaku s/d 2027</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-ico" style="background:#EAF3DE;color:#3B6D11;"><i class="ti ti-rosette" aria-hidden="true"></i></div>
+        <div>
+          <div class="cert-name">ISO 9001:2015</div>
+          <div class="cert-issuer">Sistem Manajemen Mutu — TÜV Rheinland Indonesia</div>
+          <span class="cert-valid"><i class="ti ti-circle-check" style="font-size:12px;vertical-align:-1px;" aria-hidden="true"></i> Berlaku s/d 2026</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-ico" style="background:#FAEEDA;color:#BA7517;"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+        <div>
+          <div class="cert-name">OHSAS 18001 / ISO 45001</div>
+          <div class="cert-issuer">Sistem Manajemen K3 — Bureau Veritas Indonesia</div>
+          <span class="cert-valid"><i class="ti ti-circle-check" style="font-size:12px;vertical-align:-1px;" aria-hidden="true"></i> Berlaku s/d 2026</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-ico" style="background:#EEEDFE;color:#534AB7;"><i class="ti ti-license" aria-hidden="true"></i></div>
+        <div>
+          <div class="cert-name">IUJPTL — Instalasi Gas</div>
+          <div class="cert-issuer">Izin Usaha Jasa Penunjang Tenaga Listrik &amp; Gas — Kementerian ESDM</div>
+          <span class="cert-valid"><i class="ti ti-circle-check" style="font-size:12px;vertical-align:-1px;" aria-hidden="true"></i> Berlaku s/d 2026</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-ico" style="background:#E1F5EE;color:#0F6E56;"><i class="ti ti-building" aria-hidden="true"></i></div>
+        <div>
+          <div class="cert-name">Member APINDO &amp; GAPENSI</div>
+          <div class="cert-issuer">Asosiasi Pengusaha Indonesia &amp; Gabungan Pelaksana Konstruksi Nasional</div>
+          <span class="cert-valid"><i class="ti ti-circle-check" style="font-size:12px;vertical-align:-1px;" aria-hidden="true"></i> Aktif 2024</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-ico" style="background:#FBEAF0;color:#B53556;"><i class="ti ti-award" aria-hidden="true"></i></div>
+        <div>
+          <div class="cert-name">Sertifikasi Kompetensi SDM</div>
+          <div class="cert-issuer">Tenaga Ahli Bersertifikat MIGAS Level 2 &amp; 3 — Ditjen Migas</div>
+          <span class="cert-valid"><i class="ti ti-circle-check" style="font-size:12px;vertical-align:-1px;" aria-hidden="true"></i> 85 Tenaga Ahli Aktif</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-bar">
+    <div>
+      <div class="cta-text">Ingin bergabung atau bermitra dengan kami?</div>
+      <div class="cta-sub">Tersedia posisi engineer &amp; konsultasi kemitraan terbuka</div>
+    </div>
+    <div class="cta-btns">
+      <button class="btn btn-wa" onclick="goTo('wa')"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i>Chat WA</button>
+      <button class="btn btn-primary" onclick="goTo('kontak')"><i class="ti ti-mail" aria-hidden="true"></i>Hubungi Kami</button>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <div class="footer-text">&copy; 2025 PT. Nusantara Gas Energy. Semua hak cipta dilindungi.</div>
+    <div class="cert-pills"><span class="cpill">BPH MIGAS</span><span class="cpill">ISO 9001</span><span class="cpill">OHSAS 18001</span></div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE 5 — KONTAK
+     ============================================================ -->
+<div id="page-kontak" class="page">
+
+  <div class="hero-strip">
+    <div class="breadcrumb">Beranda &rsaquo; <span>Hubungi Kami</span></div>
+    <h1 class="page-title">Hubungi Kami</h1>
+    <p class="page-sub">Tim kami siap merespons inquiry Anda dalam 1&times;24 jam kerja</p>
+  </div>
+
+  <div class="contact-layout">
+    <div class="form-panel">
+      <div class="panel-heading">Kirim Pesan &amp; Inquiry Proyek</div>
+      <div class="panel-sub">Isi form di bawah untuk konsultasi teknis, penawaran proyek, atau pertanyaan umum seputar layanan gas pipeline dan CNG kami.</div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Nama Lengkap <span class="req-badge">Wajib</span></label>
+          <input type="text" id="f-nama" placeholder="Budi Santoso">
+        </div>
+        <div class="field">
+          <label>Jabatan</label>
+          <input type="text" placeholder="Project Manager">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Email <span class="req-badge">Wajib</span></label>
+          <input type="email" id="f-email" placeholder="email@perusahaan.com">
+        </div>
+        <div class="field">
+          <label>No. Telepon / WhatsApp</label>
+          <input type="tel" placeholder="+62 812 xxxx xxxx">
+        </div>
+      </div>
+      <div class="field">
+        <label>Nama Perusahaan</label>
+        <input type="text" placeholder="PT. Contoh Industri">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Jenis Layanan <span class="req-badge">Wajib</span></label>
+          <select id="f-layanan">
+            <option value="">-- Pilih layanan --</option>
+            <option>Gas Pipeline Construction</option>
+            <option>CNG Station &amp; Distribution</option>
+            <option>Maintenance &amp; Inspection</option>
+            <option>Engineering &amp; Consulting</option>
+            <option>Emergency Response</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Estimasi Nilai Proyek</label>
+          <select>
+            <option value="">-- Pilih rentang --</option>
+            <option>&lt; Rp 1 Miliar</option>
+            <option>Rp 1 – 5 Miliar</option>
+            <option>Rp 5 – 50 Miliar</option>
+            <option>Rp 50 – 500 Miliar</option>
+            <option>&gt; Rp 500 Miliar</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Lokasi Proyek</label>
+        <input type="text" placeholder="Contoh: Kawasan Industri Karawang, Jawa Barat">
+      </div>
+      <div class="field">
+        <label>Detail Pesan / Kebutuhan Teknis <span class="req-badge">Wajib</span></label>
+        <textarea id="f-pesan" placeholder="Jelaskan kebutuhan proyek Anda — panjang pipa, tekanan gas, kapasitas CNG, timeline, atau pertanyaan teknis lainnya..."></textarea>
+      </div>
+      <div class="field">
+        <label>Dari mana Anda mengetahui kami?</label>
+        <select>
+          <option value="">-- Pilih --</option>
+          <option>Google / Search Engine</option>
+          <option>Referensi / Rekomendasi</option>
+          <option>LinkedIn</option>
+          <option>Pameran / Event Industri</option>
+          <option>Rekanan / Mitra Bisnis</option>
+          <option>Lainnya</option>
+        </select>
+      </div>
+      <div class="submit-row">
+        <button class="btn btn-blue" id="btn-kirim"><i class="ti ti-send" aria-hidden="true"></i>Kirim Inquiry</button>
+        <button class="btn btn-wa" onclick="goTo('wa')"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i>Chat WhatsApp</button>
+      </div>
+      <div class="form-note">Dengan mengirimkan form ini, Anda menyetujui bahwa data Anda akan digunakan untuk keperluan tindak lanjut inquiry. Kami tidak akan membagikan data Anda kepada pihak ketiga.</div>
+      <div class="success-box" id="success-box">
+        <i class="ti ti-circle-check" style="color:#3B6D11;font-size:22px;flex-shrink:0;margin-top:1px;" aria-hidden="true"></i>
+        <div>
+          <div class="success-title">Inquiry berhasil dikirim!</div>
+          <div class="success-desc">Terima kasih, <strong id="nama-conf"></strong>. Tim kami akan menghubungi Anda melalui email atau WhatsApp dalam 1&times;24 jam kerja. Nomor referensi: <strong id="ref-num"></strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <div class="info-section">
+        <div class="info-label">Kantor Pusat</div>
+        <div class="info-item">
+          <div class="info-ico"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+          <div class="info-txt"><strong>Alamat</strong>Gedung Menara Gas Lt. 8, Jl. TB Simatupang No. 45, Jakarta Selatan 12560</div>
+        </div>
+        <div class="info-item">
+          <div class="info-ico"><i class="ti ti-phone" aria-hidden="true"></i></div>
+          <div class="info-txt"><strong>Telepon</strong>+62 21 7890 1234<br>+62 21 7890 1235 (Fax)</div>
+        </div>
+        <div class="info-item">
+          <div class="info-ico"><i class="ti ti-mail" aria-hidden="true"></i></div>
+          <div class="info-txt"><strong>Email</strong>info@nusantaragas.co.id<br>project@nusantaragas.co.id</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="info-section">
+        <div class="info-label">Person in Charge</div>
+        <div class="person-card">
+          <div class="person-avatar">RH</div>
+          <div>
+            <div class="person-name">Rudi Hartono</div>
+            <div class="person-role">Business Development Manager</div>
+            <div class="person-phone">+62 812 9876 5432</div>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="person-avatar" style="background:#0F6E56;color:#9FE1CB;">SA</div>
+          <div>
+            <div class="person-name">Sari Andini</div>
+            <div class="person-role">Engineering Consultant</div>
+            <div class="person-phone">+62 821 1234 5678</div>
+          </div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="info-section">
+        <div class="info-label">Jam Operasional</div>
+        <div class="hours-row hari-kerja">
+          <span class="hours-day"><i class="ti ti-circle-filled" style="font-size:8px;margin-right:4px;" aria-hidden="true"></i>Senin – Jumat</span>
+          <span class="hours-time">08.00 – 17.00 WIB</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Sabtu</span>
+          <span class="hours-time">08.00 – 13.00 WIB</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Minggu &amp; Libur</span>
+          <span class="hours-time">Tutup</span>
+        </div>
+        <div class="emergency-badge">
+          <i class="ti ti-emergency-bed" style="color:var(--amber);font-size:18px;" aria-hidden="true"></i>
+          <div>
+            <div style="font-size:11.5px;font-weight:500;color:var(--amber);">Emergency 24/7</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.6);">+62 800 1234 5678 (Gratis)</div>
+          </div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="info-section">
+        <div class="info-label">Lokasi</div>
+        <a href="https://maps.google.com/?q=TB+Simatupang+Jakarta+Selatan" target="_blank" rel="noopener noreferrer"
+           style="display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,0.06);border:0.5px solid rgba(255,255,255,0.12);border-radius:8px;height:80px;justify-content:center;text-decoration:none;cursor:pointer;">
+          <i class="ti ti-map-2" style="color:rgba(255,255,255,0.4);font-size:22px;" aria-hidden="true"></i>
+          <div style="font-size:11.5px;color:rgba(255,255,255,0.55);">Menara Gas, TB Simatupang</div>
+          <div style="font-size:11px;color:var(--amber);font-weight:500;">Buka di Google Maps &rarr;</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-text">&copy; 2025 PT. Nusantara Gas Energy. Semua hak cipta dilindungi.</div>
+    <div class="cert-pills"><span class="cpill">BPH MIGAS</span><span class="cpill">ISO 9001</span><span class="cpill">OHSAS 18001</span></div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PAGE 6 — TEMPLATE WHATSAPP
+     ============================================================ -->
+<div id="page-wa" class="page">
+
+  <div class="hero-strip">
+    <div class="breadcrumb">Beranda &rsaquo; <span>Template WhatsApp</span></div>
+    <h1 class="page-title">Generator Pesan WhatsApp</h1>
+    <p class="page-sub">Buat pesan WhatsApp profesional untuk inquiry proyek gas pipeline, CNG, atau maintenance — langsung siap kirim.</p>
+  </div>
+
+  <div class="wa-wrap">
+    <div class="wa-tab-row">
+      <button class="wa-tab on" onclick="setWaTab(0,this)"><i class="ti ti-pipe" style="font-size:14px;" aria-hidden="true"></i>Gas Pipeline</button>
+      <button class="wa-tab" onclick="setWaTab(1,this)"><i class="ti ti-gas-station" style="font-size:14px;" aria-hidden="true"></i>CNG Station</button>
+      <button class="wa-tab" onclick="setWaTab(2,this)"><i class="ti ti-tool" style="font-size:14px;" aria-hidden="true"></i>Maintenance</button>
+    </div>
+
+    <div class="wa-cols">
+      <div class="wa-form-box">
+        <div class="wa-form-title"><i class="ti ti-edit" style="font-size:16px;color:var(--blue-light);" aria-hidden="true"></i>Isi data Anda</div>
+
+        <!-- PIPELINE FIELDS -->
+        <div id="wf-0">
+          <div class="fld"><label>Nama Anda</label><input id="w0-nama" oninput="renderWa(0)" placeholder="Budi Santoso"></div>
+          <div class="fld"><label>Jabatan</label><input id="w0-jabatan" oninput="renderWa(0)" placeholder="Project Manager"></div>
+          <div class="fld"><label>Perusahaan</label><input id="w0-perusahaan" oninput="renderWa(0)" placeholder="PT. Maju Bersama"></div>
+          <div class="fld"><label>Lokasi Proyek</label><input id="w0-lokasi" oninput="renderWa(0)" placeholder="Karawang, Jawa Barat"></div>
+          <div class="fld"><label>Panjang Pipa (km)</label><input id="w0-panjang" oninput="renderWa(0)" placeholder="25 km"></div>
+          <div class="fld"><label>Jenis / Tekanan Gas</label>
+            <select id="w0-tekanan" onchange="renderWa(0)">
+              <option value="tekanan rendah (< 1 bar)">Tekanan rendah (&lt; 1 bar)</option>
+              <option value="tekanan menengah (1–4 bar)">Tekanan menengah (1–4 bar)</option>
+              <option value="tekanan tinggi (> 4 bar)" selected>Tekanan tinggi (&gt; 4 bar)</option>
+            </select>
+          </div>
+          <div class="fld"><label>Target Waktu Mulai</label><input id="w0-waktu" oninput="renderWa(0)" placeholder="Q3 2025"></div>
+          <div class="fld"><label>Keterangan Tambahan</label><textarea id="w0-info" oninput="renderWa(0)" placeholder="Contoh: koneksi ke jaringan PGN, crossing jalan tol, dll."></textarea></div>
+        </div>
+
+        <!-- CNG FIELDS -->
+        <div id="wf-1" style="display:none;">
+          <div class="fld"><label>Nama Anda</label><input id="w1-nama" oninput="renderWa(1)" placeholder="Siti Rahayu"></div>
+          <div class="fld"><label>Jabatan</label><input id="w1-jabatan" oninput="renderWa(1)" placeholder="Direktur Operasional"></div>
+          <div class="fld"><label>Perusahaan</label><input id="w1-perusahaan" oninput="renderWa(1)" placeholder="PT. Trans Nusantara"></div>
+          <div class="fld"><label>Lokasi SPBG</label><input id="w1-lokasi" oninput="renderWa(1)" placeholder="Bekasi Barat, Jawa Barat"></div>
+          <div class="fld"><label>Jenis CNG</label>
+            <select id="w1-jenis" onchange="renderWa(1)">
+              <option>Mother Station</option>
+              <option>Daughter Station</option>
+              <option selected>SPBG Publik</option>
+              <option>Mobile Refueling Unit (MRU)</option>
+              <option>Virtual Pipeline</option>
+            </select>
+          </div>
+          <div class="fld"><label>Kapasitas (MMBtu/hari)</label><input id="w1-kapasitas" oninput="renderWa(1)" placeholder="200"></div>
+          <div class="fld"><label>Peruntukan</label>
+            <select id="w1-peruntukan" onchange="renderWa(1)">
+              <option value="kendaraan umum / angkutan kota">Kendaraan umum</option>
+              <option value="armada truk / bus perusahaan" selected>Armada truk / bus</option>
+              <option value="industri / pabrik">Industri / pabrik</option>
+              <option value="pembangkit listrik">Pembangkit listrik</option>
+            </select>
+          </div>
+          <div class="fld"><label>Keterangan Tambahan</label><textarea id="w1-info" oninput="renderWa(1)" placeholder="Lahan sudah tersedia, perlu kajian perizinan, dsb."></textarea></div>
+        </div>
+
+        <!-- MAINTENANCE FIELDS -->
+        <div id="wf-2" style="display:none;">
+          <div class="fld"><label>Nama Anda</label><input id="w2-nama" oninput="renderWa(2)" placeholder="Agus Priyanto"></div>
+          <div class="fld"><label>Jabatan</label><input id="w2-jabatan" oninput="renderWa(2)" placeholder="Facility Manager"></div>
+          <div class="fld"><label>Perusahaan</label><input id="w2-perusahaan" oninput="renderWa(2)" placeholder="PT. Kilang Mandiri"></div>
+          <div class="fld"><label>Lokasi Fasilitas</label><input id="w2-lokasi" oninput="renderWa(2)" placeholder="Cilegon, Banten"></div>
+          <div class="fld"><label>Jenis Pekerjaan</label>
+            <select id="w2-jenis" onchange="renderWa(2)">
+              <option selected>Inspeksi rutin pipeline</option>
+              <option>Pigging &amp; cleaning</option>
+              <option>Cathodic protection</option>
+              <option>Penggantian valve / fitting</option>
+              <option>Leak test &amp; commissioning</option>
+            </select>
+          </div>
+          <div class="fld"><label>Aset yang Dirawat</label><input id="w2-aset" oninput="renderWa(2)" placeholder="Contoh: 15 km, 3 unit compressor"></div>
+          <div class="fld"><label>Urgensi</label>
+            <select id="w2-urgensi" onchange="renderWa(2)">
+              <option selected>Rutin / terjadwal</option>
+              <option>Mendesak (dalam 1 minggu)</option>
+              <option>Darurat / emergency</option>
+            </select>
+          </div>
+          <div class="fld"><label>Keterangan Tambahan</label><textarea id="w2-info" oninput="renderWa(2)" placeholder="Kendala atau kondisi khusus yang perlu diketahui tim..."></textarea></div>
+        </div>
+      </div>
+
+      <div class="wa-preview-box">
+        <div class="wa-preview-title"><i class="ti ti-brand-whatsapp" style="font-size:16px;color:#3B6D11;" aria-hidden="true"></i>Preview pesan WA</div>
+        <div class="wa-bubble">
+          <div class="wa-text" id="wa-preview">Isi form di sebelah kiri untuk melihat preview pesan...</div>
+          <div class="wa-time" id="wa-time"></div>
+        </div>
+        <div class="wa-action-row">
+          <button class="btn-copy" onclick="copyWa()"><i class="ti ti-copy" style="font-size:15px;" aria-hidden="true"></i>Salin pesan</button>
+          <button class="btn-wa-open" onclick="openWaLink()"><i class="ti ti-brand-whatsapp" style="font-size:15px;" aria-hidden="true"></i>Buka WA</button>
+        </div>
+        <div class="copied-notif" id="wa-copied"><i class="ti ti-circle-check" style="font-size:15px;" aria-hidden="true"></i>Pesan berhasil disalin!</div>
+        <div class="wa-tip"><i class="ti ti-info-circle" style="font-size:14px;vertical-align:-2px;" aria-hidden="true"></i> Kirim ke <strong>+62 812 9876 5432</strong> (Rudi – BD Manager) atau <strong>+62 821 1234 5678</strong> (Sari – Engineering).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-text">&copy; 2025 PT. Nusantara Gas Energy. Semua hak cipta dilindungi.</div>
+    <div class="cert-pills"><span class="cpill">BPH MIGAS</span><span class="cpill">ISO 9001</span><span class="cpill">OHSAS 18001</span></div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ---- SPA Router ---- */
+var pages = ['beranda','layanan','proyek','tentang','kontak','wa'];
+function goTo(page) {
+  pages.forEach(function(p) {
+    var el = document.getElementById('page-'+p);
+    var nav = document.getElementById('nav-'+p);
+    if (el) el.classList.toggle('active', p === page);
+    if (nav) nav.classList.toggle('active', p === page);
+  });
+  // Special: 'wa' doesn't have a dedicated nav-wa
+  document.querySelectorAll('.nav-links a').forEach(function(a) {
+    if (page === 'wa') a.classList.remove('active');
+  });
+  window.scrollTo(0, 0);
+  // Lazy render portfolio on first visit
+  if (page === 'proyek') renderCards();
+}
+
+/* ---- Layanan filter ---- */
+document.querySelectorAll('.filter-bar .ftab').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-bar .ftab').forEach(function(b) { b.classList.remove('on'); });
+    this.classList.add('on');
+    var val = this.dataset.svc;
+    document.querySelectorAll('#svc-list .service-card').forEach(function(c) {
+      c.style.display = (val === 'all' || c.dataset.cat === val) ? '' : 'none';
+    });
+  });
+});
+
+/* ---- About tabs ---- */
+function showAboutTab(id, el) {
+  document.querySelectorAll('.tnav').forEach(function(t) { t.classList.remove('on'); });
+  document.querySelectorAll('.about-section').forEach(function(s) { s.classList.remove('on'); });
+  el.classList.add('on');
+  document.getElementById('about-' + id).classList.add('on');
+}
+
+/* ---- Portfolio ---- */
+var projects = [
+  {id:0,cat:'pipeline',year:2024,name:'Jaringan Distribusi Gas Industri Karawang Fase 2',location:'Karawang, Jawa Barat',client:'PT. KIE / PGN',scale:3,specs:['45 km pipa','MDPE & CS','6 bar MAOP'],status:'ongoing',icon:'ti-line-dashed',color:'#042C53',bgLight:'#E6F1FB',stats:['45 km','6 bar','2024–2025'],statLabels:['Panjang Pipa','Tekanan','Periode'],scope:['FEED & detailed engineering','Pengadaan pipa MDPE PE100','Instalasi & pengelasan','Pressure test & komisioning','Interfacing dengan jaringan PGN'],highlights:['Jaringan distribusi kawasan industri terbesar di Karawang','Melayani 120+ pelanggan industri','Integrasi SCADA real-time monitoring']},
+  {id:1,cat:'cng',year:2023,name:'SPBG Bekasi Timur — Kapasitas 500 MMBtu/hari',location:'Bekasi, Jawa Barat',client:'PT. Trans Bekasi Mandiri',scale:4,specs:['500 MMBtu/hari','250 bar filling','Dual dispenser'],status:'done',icon:'ti-gas-station',color:'#854F0B',bgLight:'#FAEEDA',stats:['500','250 bar','4 unit'],statLabels:['MMBtu/hari','Tekanan Isi','Dispenser'],scope:['Engineering & design SPBG','Pengadaan compressor & storage','Instalasi mekanikal & elektrikal','Commissioning & uji operasional','Pendampingan sertifikasi BPH MIGAS'],highlights:['SPBG terbesar di Bekasi Timur','Melayani 300+ kendaraan CNG/hari','Teknologi fast-fill & slow-fill']},
+  {id:2,cat:'pipeline',year:2023,name:'Pipa Transmisi Gas Bumi Cilegon–Serang',location:'Banten',client:'Pemprov Banten / PGN',scale:5,specs:['120 km','API 5L X60','40 bar MAOP'],status:'done',icon:'ti-line-dashed',color:'#042C53',bgLight:'#E6F1FB',stats:['120 km','40 bar','18 bln'],statLabels:['Panjang','Tekanan','Durasi'],scope:['Survei rute & AMDAL','FEED & DED transmisi','Pengadaan pipa API 5L X60','Pengelasan & coating 3LPE','HDD crossing jalan tol & sungai','Hydrostatic test & komisioning'],highlights:['Proyek transmisi terpanjang yang pernah dikerjakan','3 titik river crossing & 2 road crossing','Coating 3LPE anti-korosi premium']},
+  {id:3,cat:'cng',year:2023,name:'Virtual Pipeline CNG Kawasan Industri Purwakarta',location:'Purwakarta, Jawa Barat',client:'PT. KIIC Purwakarta',scale:2,specs:['12 truk CNG','200 bar','30 MMBtu/hari'],status:'done',icon:'ti-truck',color:'#854F0B',bgLight:'#FAEEDA',stats:['12 unit','200 bar','30 MMBtu'],statLabels:['Armada Truk','Tekanan','Kapasitas/hari'],scope:['Desain sistem virtual pipeline','Pengadaan tube trailer CNG','Instalasi metering & regulasi di pabrik','Pelatihan operator','SOP operasional & safety'],highlights:['Solusi gas untuk area belum terjangkau pipa','Pengiriman just-in-time ke 8 pabrik','Penghematan energi 35% vs LPG']},
+  {id:4,cat:'maintenance',year:2023,name:'Inspeksi & Rehabilitasi Pipeline PGN Bekasi–Cikampek',location:'Jawa Barat',client:'PT. PGN Tbk',scale:3,specs:['80 km ILI','MFL Tool','Cathodic Protection'],status:'done',icon:'ti-settings-2',color:'#27500A',bgLight:'#EAF3DE',stats:['80 km','6 titik','100%'],statLabels:['Panjang ILI','Anomali Kritis','Selesai Tepat Waktu'],scope:['Intelligent pig launching & receiving','MFL inspection & data analysis','Excavation & repair 6 titik anomali','Penggantian cathodic protection anode','Laporan integritas pipeline'],highlights:['Zero incident selama pekerjaan','6 titik korosi berhasil direhabilitasi','Laporan ILI sesuai ASME B31.8S']},
+  {id:5,cat:'engineering',year:2022,name:'FEED & DED SPBG Mother Station Cikarang',location:'Bekasi, Jawa Barat',client:'PT. Cikarang Energi',scale:2,specs:['DED lengkap','HAZOP study','BOQ & tender'],status:'done',icon:'ti-chart-dots-2',color:'#085041',bgLight:'#E1F5EE',stats:['1.000','4 bln','100%'],statLabels:['MMBtu Rancangan','Durasi FEED','Akurasi Dokumen'],scope:['Conceptual design & feasibility','Front End Engineering Design','Process flow diagram & P&ID','HAZOP & SIL assessment','Bill of Quantity & dokumen tender'],highlights:['Desain mother station kapasitas 1.000 MMBtu/hari','Dokumen tender digunakan langsung oleh owner','Proses approval BPH MIGAS hanya 3 bulan']},
+  {id:6,cat:'pipeline',year:2022,name:'Gas Distribution Network Kawasan Industri MM2100',location:'Bekasi, Jawa Barat',client:'PT. MM2100 Industrial Town',scale:4,specs:['35 km','Low–Medium pressure','50+ pelanggan'],status:'done',icon:'ti-line-dashed',color:'#042C53',bgLight:'#E6F1FB',stats:['35 km','52','2022'],statLabels:['Panjang Jaringan','Pelanggan Industri','Selesai'],scope:['Master plan jaringan gas kawasan','Engineering & procurement','Instalasi jaringan LP & MP','Pemasangan metering station tiap pabrik','Komisioning & serah terima'],highlights:['Melayani 52 pabrik multinasional','Sistem metering individual per pelanggan','Backup supply CNG terintegrasi']},
+  {id:7,cat:'cng',year:2022,name:'Daughter Station CNG Armada Bus TransJakarta',location:'Jakarta Barat',client:'PT. Transjakarta',scale:3,specs:['300 MMBtu/hari','Daughter Station','8 dispenser'],status:'done',icon:'ti-gas-station',color:'#854F0B',bgLight:'#FAEEDA',stats:['300','8 unit','200+'],statLabels:['MMBtu/hari','Dispenser','Bus/hari'],scope:['Engineering daughter station','Pengadaan storage & dispenser','Instalasi M&E & instrumen','Commissioning & pelatihan operator','Integrasi sistem monitoring'],highlights:['Mendukung program bus ramah lingkungan DKI','Kapasitas pengisian 200+ bus CNG per hari','Sistem monitoring real-time terintegrasi']},
+  {id:8,cat:'pipeline',year:2021,name:'City Gas Distribution Kota Cirebon Fase 1',location:'Cirebon, Jawa Barat',client:'PGN / Pemkot Cirebon',scale:3,specs:['28 km','PE80/100','Rumah tangga'],status:'done',icon:'ti-home',color:'#042C53',bgLight:'#E6F1FB',stats:['28 km','4.200','2021'],statLabels:['Jaringan HDPE','Sambungan Rumah','Selesai'],scope:['Desain jaringan city gas','Instalasi pipa HDPE PE80/100','Pemasangan regulator & metering rumah','Uji kebocoran & komisioning','Pelatihan operator kota'],highlights:['4.200 sambungan rumah tangga aktif','Pengurangan emisi LPG di Cirebon','Program pemerintah strategis nasional']},
+  {id:9,cat:'maintenance',year:2021,name:'Perawatan Tahunan Sistem Gas PT. Chandra Asri',location:'Cilegon, Banten',client:'PT. Chandra Asri Petrochemical',scale:3,specs:['Kontrak 3 tahun','Pigging rutin','Valve maintenance'],status:'ongoing',icon:'ti-settings-2',color:'#27500A',bgLight:'#EAF3DE',stats:['3 tahun','15 km','24/7'],statLabels:['Kontrak','Pipa Dirawat','Siaga Emergency'],scope:['Pemeliharaan preventif bulanan','Pigging & pembersihan pipa','Kalibrasi metering & instrument','Penggantian valve & gasket','Laporan kondisi & rekomendasi'],highlights:['Kontrak jangka panjang 3 tahun','Zero unplanned shutdown sejak kontrak','Tim resident engineer di lokasi']},
+  {id:10,cat:'engineering',year:2020,name:'Studi Kelayakan Pipeline Gas Sumatera Selatan',location:'Sumatera Selatan',client:'Pemerintah Provinsi Sumsel',scale:2,specs:['200 km rencana','Feasibility Study','ROI analysis'],status:'done',icon:'ti-chart-dots-2',color:'#085041',bgLight:'#E1F5EE',stats:['200 km','6 bln','2020'],statLabels:['Panjang Rencana','Durasi Studi','Selesai'],scope:['Studi kelayakan teknis & ekonomis','Survei kondisi lapangan','Analisis rute & topografi','Estimasi CAPEX & OPEX','Rekomendasi skema pembiayaan'],highlights:['Studi menjadi dasar program infrastruktur provinsi','Potensi investasi Rp 2,4 Triliun teridentifikasi','Presentasi ke Kementerian ESDM']},
+  {id:11,cat:'cng',year:2020,name:'Mobile Refueling Unit (MRU) Armada Tambang Kaltim',location:'Kutai Kartanegara, Kalimantan Timur',client:'PT. Kideco Jaya Agung',scale:3,specs:['5 unit MRU','200 bar','Alat berat CNG'],status:'done',icon:'ti-truck',color:'#854F0B',bgLight:'#FAEEDA',stats:['5 unit','200 bar','60 unit'],statLabels:['MRU','Tekanan Isi','Alat Berat Dilayani'],scope:['Desain sistem MRU untuk tambang','Pengadaan compressor mobile','Konversi alat berat ke CNG','Pelatihan operator & mekanik','SOP operasional area tambang'],highlights:['Pertama di Indonesia untuk alat berat tambang','Penghematan bahan bakar 40% vs HSD','Sertifikat K3 alat berat dari Kemnaker']}
+];
+
+var activeProyFilter = 'all';
+var activeProySort = 'year';
+var selectedProject = null;
+
+function renderCards() {
+  var list = projects.filter(function(p) { return activeProyFilter === 'all' || p.cat === activeProyFilter; });
+  if (activeProySort === 'year') list.sort(function(a,b){ return b.year - a.year; });
+  else if (activeProySort === 'name') list.sort(function(a,b){ return a.name.localeCompare(b.name); });
+  else if (activeProySort === 'scale') list.sort(function(a,b){ return b.scale - a.scale; });
+
+  var html = '';
+  list.forEach(function(p) {
+    var catLabel = p.cat==='pipeline'?'Gas Pipeline':p.cat==='cng'?'CNG':p.cat==='maintenance'?'Maintenance':'Engineering';
+    var specPills = p.specs.map(function(s){ return '<span class="spec-pill">'+s+'</span>'; }).join('');
+    var statusHtml = p.status==='done'
+      ? '<span class="status-pill status-done"><i class="ti ti-circle-check" style="font-size:12px;vertical-align:-1px;"></i> Selesai</span>'
+      : '<span class="status-pill status-ongoing"><i class="ti ti-progress" style="font-size:12px;vertical-align:-1px;"></i> Berlangsung</span>';
+    html += '<div class="pcard" onclick="openDetail('+p.id+')">'
+      +'<div class="pcard-img" style="background:'+p.bgLight+';"><i class="ti '+p.icon+'" style="font-size:40px;color:'+p.color+';opacity:.2;" aria-hidden="true"></i>'
+      +'<span class="pcard-cat-badge" style="background:'+p.color+';color:#fff;">'+catLabel+'</span>'
+      +'<span class="pcard-year">'+p.year+'</span></div>'
+      +'<div class="pcard-body"><div class="pcard-name">'+p.name+'</div>'
+      +'<div class="pcard-meta"><span class="pmeta"><i class="ti ti-map-pin"></i>'+p.location+'</span></div>'
+      +'<div class="pcard-specs">'+specPills+'</div></div>'
+      +'<div class="pcard-foot">'+statusHtml+'<span class="pcard-client"><i class="ti ti-building" style="font-size:13px;"></i>'+p.client+'</span></div>'
+      +'</div>';
+  });
+  if (!list.length) html = '<div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--text-muted);font-size:14px;">Tidak ada proyek ditemukan.</div>';
+  document.getElementById('card-grid').innerHTML = html;
+}
+
+function filterProy(cat, el) {
+  activeProyFilter = cat;
+  document.querySelectorAll('#page-proyek .ftag').forEach(function(t){ t.classList.remove('on'); });
+  el.classList.add('on');
+  renderCards();
+}
+function sortProy(val) { activeProySort = val; renderCards(); }
+
+function openDetail(id) {
+  var p = projects[id];
+  selectedProject = p;
+  document.getElementById('det-title').textContent = p.name;
+  document.getElementById('det-sub').textContent = p.location + ' · ' + p.year + ' · ' + p.client;
+  var statsHtml = '<div class="det-stat-row">';
+  p.stats.forEach(function(s,i){ statsHtml += '<div class="det-stat"><div class="det-stat-num">'+s+'</div><div class="det-stat-lbl">'+p.statLabels[i]+'</div></div>'; });
+  statsHtml += '</div>';
+  var scopeHtml = '<div class="det-sect"><div class="det-label">Lingkup Pekerjaan</div><ul class="det-list">'
+    + p.scope.map(function(s){ return '<li><i class="ti ti-check" style="color:'+p.color+';font-size:14px;flex-shrink:0;margin-top:1px;"></i>'+s+'</li>'; }).join('')
+    + '</ul></div>';
+  var hlHtml = '<div class="det-sect"><div class="det-label">Keunggulan Proyek</div><ul class="det-list">'
+    + p.highlights.map(function(s){ return '<li><i class="ti ti-star" style="color:#BA7517;font-size:14px;flex-shrink:0;margin-top:1px;"></i>'+s+'</li>'; }).join('')
+    + '</ul></div>';
+  document.getElementById('det-body').innerHTML = statsHtml + scopeHtml + hlHtml;
+  document.getElementById('detail-overlay').classList.add('open');
+}
+function closeDetail() {
+  document.getElementById('detail-overlay').classList.remove('open');
+  selectedProject = null;
+}
+function inquiryFromDetail() {
+  closeDetail();
+  goTo('kontak');
+}
+
+/* ---- Kontak form ---- */
+document.getElementById('btn-kirim').addEventListener('click', function() {
+  var nama = document.getElementById('f-nama').value.trim();
+  var email = document.getElementById('f-email').value.trim();
+  var layanan = document.getElementById('f-layanan').value;
+  var pesan = document.getElementById('f-pesan').value.trim();
+  if (!nama || !email || !layanan || !pesan) {
+    alert('Mohon lengkapi semua field yang wajib diisi (Nama, Email, Layanan, Pesan).');
+    return;
+  }
+  var ref = 'NGE-' + new Date().getFullYear() + '-' + Math.floor(Math.random()*9000+1000);
+  document.getElementById('nama-conf').textContent = nama;
+  document.getElementById('ref-num').textContent = ref;
+  var box = document.getElementById('success-box');
+  box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth', block:'nearest'});
+  this.disabled = true;
+  this.style.opacity = '0.5';
+});
+
+/* ---- WA Generator ---- */
+var waActiveTab = 0;
+function setWaTab(n, el) {
+  waActiveTab = n;
+  document.querySelectorAll('.wa-tab').forEach(function(t){ t.classList.remove('on'); });
+  el.classList.add('on');
+  [0,1,2].forEach(function(i){ document.getElementById('wf-'+i).style.display = i===n ? '' : 'none'; });
+  renderWa(n);
+}
+function wg(id) { var el=document.getElementById(id); return el ? el.value.trim() : ''; }
+function waGreet() { var h=new Date().getHours(); if(h<12)return'pagi'; if(h<15)return'siang'; if(h<18)return'sore'; return'malam'; }
+function renderWa(tab) {
+  var msg='';
+  if (tab===0) {
+    var n=wg('w0-nama')||'[Nama]', j=wg('w0-jabatan')||'[Jabatan]', p=wg('w0-perusahaan')||'[Perusahaan]';
+    var l=wg('w0-lokasi')||'[Lokasi]', pj=wg('w0-panjang')||'[Panjang]';
+    var tk=wg('w0-tekanan')||'tekanan tinggi (> 4 bar)', w=wg('w0-waktu')||'[Target]', inf=wg('w0-info');
+    msg='Halo, selamat '+waGreet()+' 🙏\n\nPerkenalkan, saya *'+n+'*, '+j+' dari *'+p+'*.\n\nKami tertarik untuk mendapatkan informasi dan penawaran terkait jasa *konstruksi gas pipeline* dengan rincian sebagai berikut:\n\n📍 *Lokasi Proyek:* '+l+'\n📏 *Estimasi Panjang Pipa:* '+pj+'\n⚙️ *Jenis/Tekanan Gas:* '+tk+'\n📅 *Target Mulai:* '+w+(inf?'\n\n*Keterangan Tambahan:*\n'+inf:'')+'\n\nMohon dapat diberikan informasi awal dan jadwal konsultasi teknis. Terima kasih.';
+  } else if (tab===1) {
+    var n=wg('w1-nama')||'[Nama]', j=wg('w1-jabatan')||'[Jabatan]', p=wg('w1-perusahaan')||'[Perusahaan]';
+    var l=wg('w1-lokasi')||'[Lokasi]', jn=wg('w1-jenis')||'SPBG Publik';
+    var k=wg('w1-kapasitas')||'[Kapasitas]', pr=wg('w1-peruntukan')||'[Peruntukan]', inf=wg('w1-info');
+    msg='Halo, selamat '+waGreet()+' 🙏\n\nSaya *'+n+'*, '+j+' dari *'+p+'*.\n\nKami berencana membangun fasilitas *CNG – '+jn+'* dan ingin mendapatkan penawaran dari Nusantara Gas Energy:\n\n📍 *Lokasi:* '+l+'\n🏭 *Jenis Fasilitas:* '+jn+'\n⚡ *Kapasitas:* '+k+' MMBtu/hari\n🚌 *Peruntukan:* '+pr+(inf?'\n\n*Info Tambahan:*\n'+inf:'')+'\n\nDapat dijadwalkan sesi konsultasi teknis? Terima kasih 🙏';
+  } else {
+    var n=wg('w2-nama')||'[Nama]', j=wg('w2-jabatan')||'[Jabatan]', p=wg('w2-perusahaan')||'[Perusahaan]';
+    var l=wg('w2-lokasi')||'[Lokasi]', jn=wg('w2-jenis')||'Inspeksi rutin pipeline';
+    var a=wg('w2-aset')||'[Aset]', u=wg('w2-urgensi')||'Rutin', inf=wg('w2-info');
+    msg='Halo, selamat '+waGreet()+' 🙏\n\nSaya *'+n+'*, '+j+' dari *'+p+'*.\n\nKami membutuhkan jasa *maintenance & inspeksi gas* untuk fasilitas kami:\n\n📍 *Lokasi:* '+l+'\n🔧 *Jenis Pekerjaan:* '+jn+'\n📐 *Aset/Cakupan:* '+a+'\n⏱️ *Urgensi:* '+u+(inf?'\n\n*Catatan:*\n'+inf:'')+'\n\nMohon info ketersediaan tim dan estimasi biaya. Terima kasih.';
+  }
+  document.getElementById('wa-preview').textContent = msg;
+  var d=new Date();
+  document.getElementById('wa-time').textContent = String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0');
+}
+function copyWa() {
+  navigator.clipboard.writeText(document.getElementById('wa-preview').textContent).then(function(){
+    var n = document.getElementById('wa-copied');
+    n.classList.add('show');
+    setTimeout(function(){ n.classList.remove('show'); }, 2500);
+  });
+}
+function openWaLink() {
+  var txt = document.getElementById('wa-preview').textContent;
+  window.open('https://wa.me/6281298765432?text='+encodeURIComponent(txt), '_blank');
+}
+
+/* ---- Init ---- */
+renderWa(0);
+document.getElementById('wa-time').textContent = (function(){ var d=new Date(); return String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0'); })();
+</script>
+
+</body>
+</html>
